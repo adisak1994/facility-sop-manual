@@ -34,6 +34,6 @@
 - เพิ่ม Custom Domain เป็น `manual.wiangboard.run.place` และตั้ง DNS ตามค่าที่แพลตฟอร์มแสดง
 
 ## โครงสร้างไฟล์
-- `index.html` — ตัวเว็บแอปพลิเคชันทั้งหมด (Single-file HTML/CSS/JS)
+- `index.html` — ตัวเว็บแอปพลิเคชันทั้งหมด (Single-file HTML/CSS/JS พร้อมโหมดสว่าง/มืด)
 - `CNAME` — กำหนด Custom Domain `manual.wiangboard.run.place`
-- `.github/workflows/pages.yml` — GitHub Actions สำหรับ Deploy ขึ้น GitHub Pages อัตโนมัติ
+- `.nojekyll` — ให้ GitHub Pages เสิร์ฟไฟล์ HTML แบบ Static โดยตรงจากสาขา `main`
