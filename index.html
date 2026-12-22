@@ -1,0 +1,3368 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบจัดทำคู่มือการปฏิบัติงาน ด้านอาคารสถานที่ (FM SOP System)</title>
+  <meta name="description" content="ระบบจัดทำ จัดเก็บ ตรวจสอบ และพิมพ์คู่มือการปฏิบัติงาน (SOP) ด้านอาคารสถานที่ พร้อมผังกระบวนการทำงานอัตโนมัติและแบบฟอร์มตรวจสอบหน้างาน" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231e40af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21h18'/%3E%3Cpath d='M5 21V7l8-4v18'/%3E%3Cpath d='M19 21V11l-6-4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f8fafc;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --placeholder: #94a3b8;
+      --primary: #1e40af;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #eff6ff;
+      --link: #1d4ed8;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+    }
+
+    :root.dark {
+      --background: #0f172a;
+      --content: #0f172a;
+      --card: #1e293b;
+      --sidebar: #0b1220;
+      --card-border: #334155;
+      --border: #475569;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #334155;
+      --secondary-foreground: #f1f5f9;
+      --accent: #1e3a5f;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+
+    body {
+      font-family: 'Noto Sans Thai', 'Sarabun', 'Sukhumvit Set', 'Thonburi', 'Leelawadee UI', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: color-mix(in srgb, var(--muted-foreground) 50%, transparent);
+    }
+
+    /* Consistent focus ring */
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent);
+    }
+
+    /* Smooth transitions */
+    .fade-in {
+      animation: fadeIn 180ms ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Status badges using semantic tokens */
+    .badge-approved {
+      background: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 32%, transparent);
+    }
+    .badge-review {
+      background: color-mix(in srgb, var(--warning) 15%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .badge-draft {
+      background: color-mix(in srgb, var(--muted-foreground) 14%, transparent);
+      color: var(--muted-foreground);
+      border: 1px solid color-mix(in srgb, var(--muted-foreground) 30%, transparent);
+    }
+    .badge-archived {
+      background: color-mix(in srgb, var(--error) 12%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 28%, transparent);
+    }
+
+    /* Safety callouts */
+    .callout-danger {
+      background: color-mix(in srgb, var(--error) 10%, transparent);
+      border-left: 3px solid var(--error);
+    }
+    .callout-warning {
+      background: color-mix(in srgb, var(--warning) 10%, transparent);
+      border-left: 3px solid var(--warning);
+    }
+    .callout-info {
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+      border-left: 3px solid var(--primary);
+    }
+
+    /* Paper Preview Container (screen) */
+    .doc-paper {
+      background: #ffffff;
+      color: #111827;
+      border: 1px solid #d1d5db;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+    }
+    .doc-paper th {
+      background: #f3f4f6;
+      color: #111827;
+    }
+    .doc-paper td, .doc-paper th {
+      border: 1px solid #374151;
+    }
+    .doc-paper .doc-muted { color: #4b5563; }
+    .doc-paper .doc-accent { color: #1e3a5f; }
+    .doc-paper .doc-section-title {
+      background: #eef2f6;
+      border-left: 4px solid #1e3a5f;
+      color: #0f172a;
+    }
+
+    /* Print Styles for Official A4 Thai SOP PDF */
+    @page {
+      size: A4 portrait;
+      margin: 12mm 12mm 14mm 12mm;
+    }
+    @media print {
+      :root, :root.dark { --background:#fff; --card:#fff; --foreground:#111827; --border:#374151; --muted-foreground:#4b5563; }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #app-shell {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+      }
+      #view-preview {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .doc-paper {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-width: none !important;
+        width: 100% !important;
+        border-radius: 0 !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-break-before {
+        break-before: page;
+        page-break-before: always;
+      }
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      thead {
+        display: table-header-group;
+      }
+      svg {
+        max-width: 100% !important;
+      }
+      .check-btn {
+        border: 1px solid #374151 !important;
+        background: transparent !important;
+        color: #111827 !important;
+      }
+      .check-btn-active {
+        background: #e5e7eb !important;
+        font-weight: 700 !important;
+      }
+    }
+
+    /* Compact modal backdrop */
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(2px);
+    }
+
+    /* Hide scrollbar utility for mobile tabs */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="app-shell" class="w-full max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-3 sm:py-5">
+    <!-- Top Application Bar -->
+    <header class="no-print bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3 mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="btn-home" class="w-10 h-10 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 hover:opacity-90 transition cursor-pointer" title="กลับหน้าคลังคู่มือ" aria-label="กลับหน้าคลังคู่มือ">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"></path>
+            <path d="M5 21V7l8-4v18"></path>
+            <path d="M19 21V11l-6-4"></path>
+            <path d="M9 9h1"></path>
+            <path d="M9 13h1"></path>
+            <path d="M9 17h1"></path>
+          </svg>
+        </button>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)] truncate">
+            ระบบจัดทำคู่มือการปฏิบัติงาน ด้านอาคารสถานที่
+          </h1>
+          <p id="header-org-subtitle" class="text-xs text-[var(--muted-foreground)] truncate">
+            ฝ่ายอาคารสถานที่และบริการกลาง · มาตรฐาน ISO 41001 / SOP
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="save-indicator" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">
+          <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+          บันทึกอัตโนมัติในเครื่อง
+        </span>
+
+        <button id="btn-nav-library" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--card-border)] transition cursor-pointer inline-flex items-center gap-1.5">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span>คลังคู่มือ</span>
+        </button>
+
+        <button id="btn-import-json" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--card-border)] transition cursor-pointer inline-flex items-center gap-1.5" title="นำเข้าไฟล์สำรอง JSON">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          <span class="hidden md:inline">นำเข้า</span>
+        </button>
+        <input id="input-import-file" type="file" accept=".json,application/json" class="hidden" />
+
+        <button id="btn-export-all" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--card-border)] transition cursor-pointer inline-flex items-center gap-1.5" title="สำรองข้อมูลคู่มือทั้งหมดเป็น JSON">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span class="hidden md:inline">สำรองข้อมูล</span>
+        </button>
+
+        <button id="btn-theme-toggle" class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--card-border)] transition cursor-pointer" title="สลับโหมดสว่าง / มืด" aria-label="สลับโหมดสว่าง / มืด">
+          <svg id="icon-theme-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg id="icon-theme-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+
+        <button id="btn-open-settings" class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--card-border)] transition cursor-pointer" title="ตั้งค่าหน่วยงาน" aria-label="ตั้งค่าหน่วยงาน">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+
+        <button id="btn-new-manual" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer inline-flex items-center gap-1.5">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          <span>สร้างคู่มือใหม่</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: LIBRARY -->
+    <main id="view-library" class="no-print fade-in space-y-4">
+      <!-- Summary KPI row -->
+      <section id="library-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></section>
+
+      <!-- Search & Filter Bar -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1 min-w-0">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input id="filter-search" type="text" placeholder="ค้นหารหัสเอกสาร ชื่อคู่มือ ผู้รับผิดชอบ หรือขั้นตอน..." class="w-full pl-9 pr-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+          </div>
+          <div class="flex gap-2">
+            <select id="filter-category" class="flex-1 sm:flex-none sm:w-52 px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer"></select>
+            <select id="filter-status" class="w-36 sm:w-40 px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
+              <option value="all">ทุกสถานะ</option>
+              <option value="approved">อนุมัติใช้งาน</option>
+              <option value="review">รอตรวจสอบ</option>
+              <option value="draft">ฉบับร่าง</option>
+              <option value="archived">ยกเลิกใช้งาน</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <span id="library-result-count">กำลังแสดง 0 รายการ</span>
+          <div class="flex items-center gap-3">
+            <button id="btn-reset-filters" class="hidden text-[var(--link)] hover:underline cursor-pointer">ล้างตัวกรอง</button>
+            <button id="btn-restore-samples" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">คืนค่าคู่มือตัวอย่าง</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manual Cards Grid -->
+      <section id="library-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></section>
+    </main>
+
+    <!-- VIEW 2: EDITOR -->
+    <main id="view-editor" class="no-print hidden fade-in space-y-4">
+      <!-- Editor Top Context Bar -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <button id="btn-editor-back" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--card-border)] transition cursor-pointer inline-flex items-center gap-1 shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span class="hidden sm:inline">คลังคู่มือ</span>
+          </button>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="editor-doc-code" class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] tabular-nums">FM-XX-001</span>
+              <span id="editor-doc-status" class="text-xs font-medium px-2 py-0.5 rounded-full badge-draft">ฉบับร่าง</span>
+              <span id="editor-doc-rev" class="text-xs text-[var(--muted-foreground)] tabular-nums">Rev.00</span>
+            </div>
+            <h2 id="editor-doc-title" class="text-sm sm:text-base font-bold text-[var(--foreground)] truncate mt-0.5">ชื่อคู่มือ</h2>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btn-editor-save" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--card-border)] transition cursor-pointer inline-flex items-center gap-1.5">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+            <span>บันทึก</span>
+          </button>
+          <button id="btn-editor-preview" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer inline-flex items-center gap-1.5">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <span>ดูตัวอย่าง / พิมพ์ A4</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Editor Navigation Tabs -->
+      <nav id="editor-tabs" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-1.5 flex gap-1 overflow-x-auto no-scrollbar"></nav>
+
+      <!-- Editor Tab Body -->
+      <section id="editor-body" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6"></section>
+    </main>
+
+    <!-- VIEW 3: OFFICIAL A4 PREVIEW & PRINT -->
+    <main id="view-preview" class="hidden fade-in space-y-4">
+      <!-- Preview Toolbar -->
+      <section class="no-print bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="btn-preview-back-lib" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--card-border)] transition cursor-pointer inline-flex items-center gap-1">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span>คลัง</span>
+          </button>
+          <button id="btn-preview-edit" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--card-border)] transition cursor-pointer inline-flex items-center gap-1.5">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            <span>แก้ไขคู่มือ</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-export-md" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--card-border)] transition cursor-pointer">
+            ส่งออก Markdown (.md)
+          </button>
+          <button id="btn-export-doc" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--card-border)] transition cursor-pointer">
+            ส่งออก Word (.doc)
+          </button>
+          <button id="btn-export-single-json" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--card-border)] transition cursor-pointer">
+            JSON
+          </button>
+          <button id="btn-print-pdf" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer inline-flex items-center gap-1.5">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            <span>พิมพ์ / บันทึก PDF</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="no-print flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] px-1">
+        <span>ตัวอย่างเอกสารมาตรฐานขนาด A4 — สามารถคลิกติ๊กช่อง "ผ่าน / ไม่ผ่าน / N/A" ในหัวข้อรายการตรวจสอบเพื่อทดสอบหน้างานได้ทันที</span>
+        <button id="btn-reset-checklist-run" class="text-[var(--link)] hover:underline cursor-pointer">ล้างผลการติ๊กตรวจสอบ</button>
+      </div>
+
+      <!-- Printable Official Paper -->
+      <article id="printable-document" class="doc-paper rounded-xl p-5 sm:p-9 lg:p-11 max-w-[920px] mx-auto"></article>
+    </main>
+  </div>
+
+  <!-- MODAL: NEW MANUAL TEMPLATE PICKER -->
+  <div id="modal-new-manual" class="no-print hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-4 fade-in">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-bold text-[var(--foreground)]">สร้างคู่มือการปฏิบัติงานใหม่</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">เลือกแม่แบบมาตรฐานด้านอาคารสถานที่เพื่อเริ่มต้นได้ทันที หรือเริ่มจากเอกสารว่าง</p>
+        </div>
+        <button id="btn-close-new-modal" class="p-1.5 rounded-lg hover:bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer" aria-label="ปิดหน้าต่าง">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div id="template-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ORGANIZATION SETTINGS -->
+  <div id="modal-settings" class="no-print hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-lg p-5 sm:p-6 space-y-4 fade-in">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-bold text-[var(--foreground)]">ตั้งค่าข้อมูลหน่วยงาน</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">ข้อมูลนี้จะแสดงบนหัวกระดาษ ท้ายกระดาษ และใช้สร้างรหัสเอกสารอัตโนมัติ</p>
+        </div>
+        <button id="btn-close-settings" class="p-1.5 rounded-lg hover:bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer" aria-label="ปิดหน้าต่าง">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">โลโก้หน่วยงาน (แสดงบนหัวกระดาษ A4)</label>
+          <div class="flex items-center gap-3 p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div id="setting-logo-preview" class="w-16 h-12 rounded border border-[var(--border)] bg-white flex items-center justify-center overflow-hidden shrink-0 text-xs text-slate-400">
+              ไม่มีโลโก้
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-upload-logo" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--card-border)] cursor-pointer">
+                เลือกรูปโลโก้
+              </button>
+              <button type="button" id="btn-clear-logo" class="hidden px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--error)] hover:bg-[var(--card-border)] cursor-pointer">
+                ลบโลโก้
+              </button>
+              <input id="input-logo-file" type="file" accept="image/*" class="hidden" />
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">ชื่อองค์กร / สถานประกอบการ</label>
+          <input id="setting-org-name" type="text" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">ชื่อฝ่าย / หน่วยงานที่รับผิดชอบ</label>
+          <input id="setting-dept-name" type="text" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">คำนำหน้ารหัสเอกสาร</label>
+            <input id="setting-code-prefix" type="text" maxlength="6" class="w-full px-3 py-2 rounded-lg font-mono uppercase bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">มาตรฐานอ้างอิง</label>
+            <input id="setting-standard" type="text" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">ข้อความท้ายกระดาษ (Footer)</label>
+          <input id="setting-footer" type="text" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-[var(--border)]">
+        <button id="btn-cancel-settings" class="px-4 py-2 rounded-lg text-sm border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">ยกเลิก</button>
+        <button id="btn-save-settings" class="px-4 py-2 rounded-lg text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">บันทึกการตั้งค่า</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRM ACTION -->
+  <div id="modal-confirm" class="no-print hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-md p-5 space-y-4 fade-in">
+      <div>
+        <h3 id="confirm-title" class="text-base font-bold text-[var(--foreground)]">ยืนยันการดำเนินการ</h3>
+        <p id="confirm-message" class="text-sm text-[var(--muted-foreground)] mt-1"></p>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="btn-confirm-cancel" class="px-3.5 py-1.5 rounded-lg text-sm border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">ยกเลิก</button>
+        <button id="btn-confirm-ok" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-[var(--error)] text-white cursor-pointer">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMAGE LIGHTBOX -->
+  <div id="modal-lightbox" class="no-print hidden fixed inset-0 z-[55] modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-4xl max-h-[92vh] w-full p-3 sm:p-4 flex flex-col gap-2.5 fade-in">
+      <div class="flex items-center justify-between gap-2">
+        <span id="lightbox-caption" class="text-xs sm:text-sm font-medium text-[var(--foreground)] truncate">ภาพประกอบ</span>
+        <button id="btn-close-lightbox" class="p-1.5 rounded-lg hover:bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer shrink-0" aria-label="ปิดรูปภาพ">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="bg-[var(--background)] rounded-xl overflow-auto flex items-center justify-center p-2 max-h-[78vh]">
+        <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[74vh] object-contain rounded" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared hidden image uploader -->
+  <input id="input-image-upload" type="file" accept="image/*" multiple class="hidden" />
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="no-print fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-[90vw]"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY_MANUALS = 'fm_sop_manuals_v1';
+      const STORAGE_KEY_SETTINGS = 'fm_sop_settings_v1';
+
+      const CATEGORIES = [
+        { id: 'electrical', code: 'EL', label: 'ระบบไฟฟ้าและแสงสว่าง', color: '#d97706' },
+        { id: 'hvac', code: 'HV', label: 'ระบบปรับอากาศและระบายอากาศ', color: '#0284c7' },
+        { id: 'plumbing', code: 'PL', label: 'ระบบประปาและสุขาภิบาล', color: '#0891b2' },
+        { id: 'safety', code: 'SF', label: 'ความปลอดภัยและอัคคีภัย', color: '#dc2626' },
+        { id: 'housekeeping', code: 'HK', label: 'ความสะอาดและภูมิทัศน์', color: '#16a34a' },
+        { id: 'maintenance', code: 'MN', label: 'การซ่อมบำรุงและอาคาร', color: '#4f46e5' },
+        { id: 'security', code: 'SC', label: 'รักษาความปลอดภัยและจราจร', color: '#475569' }
+      ];
+
+      const STATUS_META = {
+        approved: { label: 'อนุมัติใช้งาน', cls: 'badge-approved' },
+        review: { label: 'รอตรวจสอบ', cls: 'badge-review' },
+        draft: { label: 'ฉบับร่าง', cls: 'badge-draft' },
+        archived: { label: 'ยกเลิกใช้งาน', cls: 'badge-archived' }
+      };
+
+      const STEP_TYPES = {
+        normal: { label: 'ปฏิบัติงานปกติ', short: 'ปกติ' },
+        check: { label: 'ตรวจสอบ/วัดผล', short: 'ตรวจสอบ' },
+        decision: { label: 'จุดตัดสินใจ (ใช่/ไม่)', short: 'ตัดสินใจ' },
+        safety: { label: 'จุดวิกฤตความปลอดภัย', short: 'ความปลอดภัย' }
+      };
+
+      const PPE_PRESETS = [
+        'หมวกนิรภัย (Safety Helmet)',
+        'แว่นตานิรภัย',
+        'ถุงมือกันไฟฟ้า / ถุงมือยาง',
+        'ถุงมือผ้า / กันบาด',
+        'รองเท้านิรภัย (Safety Shoes)',
+        'หน้ากากกันฝุ่น / N95',
+        'หน้ากากกันสารเคมี',
+        'เข็มขัดนิรภัย (Full Body Harness)',
+        'เสื้อสะท้อนแสง',
+        'ที่อุดหู / ครอบหูลดเสียง'
+      ];
+
+      const EDITOR_TABS = [
+        { id: 'info', label: '1. ข้อมูลเอกสาร' },
+        { id: 'safety', label: '2. อุปกรณ์ & ความปลอดภัย' },
+        { id: 'steps', label: '3. ขั้นตอน & ผังงาน' },
+        { id: 'checklist', label: '4. แบบฟอร์มตรวจสอบ' },
+        { id: 'kpi', label: '5. KPI & เอกสารอ้างอิง' },
+        { id: 'history', label: '6. ประวัติการแก้ไข' }
+      ];
+
+      const DEFAULT_SETTINGS = {
+        orgName: 'บริษัท / หน่วยงานตัวอย่าง จำกัด',
+        deptName: 'ฝ่ายอาคารสถานที่และบริการกลาง',
+        codePrefix: 'FM',
+        standard: 'ISO 41001 / SOP',
+        footerText: 'เอกสารควบคุม — ห้ามทำสำเนาโดยไม่ได้รับอนุญาตจากผู้จัดการฝ่ายอาคารสถานที่',
+        logoDataUrl: ''
+      };
+
+      function getDefaultManuals() {
+        return [
+          {
+            id: 'sop-el-001',
+            code: 'FM-EL-001',
+            title: 'การตรวจสอบและบำรุงรักษาระบบไฟฟ้าและตู้ MDB ประจำเดือน',
+            category: 'electrical',
+            status: 'approved',
+            revision: '02',
+            effectiveDate: '2026-01-15',
+            reviewDate: '2027-01-15',
+            department: 'แผนกวิศวกรรมไฟฟ้าและระบบประกอบอาคาร',
+            author: 'นายสมชาย ช่างไฟ (วิศวกรไฟฟ้า)',
+            reviewer: 'นายวิชัย บริหารงาน (หัวหน้าแผนกช่าง)',
+            approver: 'นางสาวสุดา ใจดี (ผู้จัดการฝ่ายอาคารสถานที่)',
+            purpose: 'เพื่อกำหนดแนวทางมาตรฐานในการตรวจสอบสภาพการทำงานของตู้ควบคุมไฟฟ้าหลัก (MDB) และระบบจ่ายไฟฟ้าประจำเดือน ป้องกันเหตุไฟฟ้าขัดข้อง เพลิงไหม้จากจุดต่อหลวม และยืดอายุการใช้งานอุปกรณ์ไฟฟ้าภายในอาคาร',
+            scope: 'ครอบคลุมตู้ MDB, ตู้ย่อย DB/LP, ระบบสายดิน และระบบไฟฟ้าสำรอง (Generator/ATS) ทุกอาคารที่อยู่ในความรับผิดชอบของฝ่ายอาคารสถานที่ โดยผู้ปฏิบัติงานต้องเป็นช่างไฟฟ้าที่ได้รับใบอนุญาตเท่านั้น',
+            definitions: [
+              { term: 'MDB (Main Distribution Board)', meaning: 'ตู้จ่ายไฟฟ้าหลักที่รับกำลังไฟฟ้าจากหม้อแปลงเพื่อกระจายไปยังตู้ย่อยต่าง ๆ ภายในอาคาร' },
+              { term: 'LOTO (Lockout/Tagout)', meaning: 'ขั้นตอนการตัดแยกแหล่งพลังงาน ล็อกกุญแจ และติดป้ายห้ามสับสวิตช์ก่อนเข้าซ่อมบำรุง' },
+              { term: 'Thermoscan', meaning: 'การตรวจวัดอุณหภูมิด้วยกล้องถ่ายภาพความร้อนเพื่อตรวจหาจุดร้อนผิดปกติ (Hot Spot)' }
+            ],
+            tools: [
+              'กล้องถ่ายภาพความร้อน (Thermal Imaging Camera)',
+              'ดิจิทัลแคลมป์มิเตอร์ (Clamp Meter True RMS)',
+              'ไขควงวัดไฟและชุดไขควงหุ้มฉนวน 1,000V',
+              'ชุดกุญแจและป้ายเตือน LOTO',
+              'ไฟฉายแรงสูง และแบบฟอร์มตรวจเช็ก PM-EL-01'
+            ],
+            ppe: [
+              'หมวกนิรภัย (Safety Helmet)',
+              'แว่นตานิรภัย',
+              'ถุงมือกันไฟฟ้า / ถุงมือยาง',
+              'รองเท้านิรภัย (Safety Shoes)'
+            ],
+            warnings: [
+              { level: 'danger', text: 'อันตรายถึงชีวิตจากไฟฟ้าแรงสูง ห้ามสัมผัสบัสบาร์หรือขั้วต่อด้วยมือเปล่า และต้องยืนบนแผ่นยางฉนวนทุกครั้งขณะเปิดตู้ MDB' },
+              { level: 'warning', text: 'ต้องปฏิบัติงานเป็นคู่ (Buddy System) อย่างน้อย 2 คนเสมอ เพื่อสามารถให้ความช่วยเหลือกรณีฉุกเฉินได้ทันที' },
+              { level: 'info', text: 'แจ้งผู้ดูแลระบบ IT และผู้ใช้อาคารล่วงหน้าอย่างน้อย 24 ชั่วโมง หากจำเป็นต้องตัดกระแสไฟฟ้าเพื่อขันแน่นขั้วต่อ' }
+            ],
+            steps: [
+              {
+                id: 's1',
+                title: 'เตรียมความพร้อมและขออนุญาตปฏิบัติงาน',
+                detail: 'ตรวจสอบใบอนุญาตทำงานไฟฟ้า (Electrical Work Permit) ประสานงานผู้ใช้อาคาร ตรวจสอบเครื่องมือให้อยู่ในสภาพพร้อมใช้งาน และสวมอุปกรณ์ PPE ครบถ้วน',
+                role: 'ช่างไฟฟ้า / หัวหน้าชุด',
+                duration: '15 นาที',
+                type: 'safety',
+                record: 'แบบฟอร์ม Work Permit',
+                note: 'ห้ามสวมแหวน นาฬิกา หรือสร้อยคอโลหะ'
+              },
+              {
+                id: 's2',
+                title: 'ตรวจสภาพแวดล้อมและตู้ MDB ภายนอก',
+                detail: 'สังเกตความสะอาดหน้าตู้ ความชื้น กลิ่นไหม้ เสียงผิดปกติ และตรวจสอบค่าบนดิจิทัลมิเตอร์หน้าตู้ (Voltage, Current, Power Factor, Frequency) พร้อมบันทึกค่า',
+                role: 'ช่างไฟฟ้า',
+                duration: '10 นาที',
+                type: 'check',
+                record: 'แบบฟอร์ม PM-EL-01',
+                note: 'แรงดันปกติ 380–400V (±5%), PF ≥ 0.85'
+              },
+              {
+                id: 's3',
+                title: 'สแกนความร้อน (Thermoscan) จุดเชื่อมต่อ',
+                detail: 'เปิดประตูตู้ด้วยความระมัดระวัง ใช้กล้องถ่ายภาพความร้อนสแกนเบรกเกอร์ บัสบาร์ ขั้วต่อสาย และคอนแทกเตอร์ บันทึกภาพจุดที่มีอุณหภูมิสูงที่สุด',
+                role: 'วิศวกรไฟฟ้า',
+                duration: '20 นาที',
+                type: 'check',
+                record: 'รายงานภาพ Thermoscan',
+                note: 'เปรียบเทียบอุณหภูมิระหว่างเฟส R-S-T'
+              },
+              {
+                id: 's4',
+                title: 'พบจุดร้อนผิดปกติ (ΔT > 15°C) หรือไม่?',
+                detail: 'หากอุณหภูมิจุดต่อสูงกว่า 70°C หรือต่างจากเฟสข้างเคียงเกิน 15°C ให้วางแผนดับไฟฉุกเฉินเพื่อตรวจสอบและขันแน่นตามขั้นตอน LOTO หากปกติให้ดำเนินการตรวจความสะอาดต่อไป',
+                role: 'วิศวกรไฟฟ้า',
+                duration: '5 นาที',
+                type: 'decision',
+                record: 'ใบแจ้งซ่อม CM (หากผิดปกติ)',
+                note: 'กรณีวิกฤตเกิน 90°C ให้รายงานผู้จัดการทันที'
+              },
+              {
+                id: 's5',
+                title: 'ทำความสะอาดและตรวจสอบอุปกรณ์ประกอบ',
+                detail: 'ใช้เครื่องเป่าลมแห้งหรือเครื่องดูดฝุ่นกำจัดฝุ่นภายนอกตัวตู้ ตรวจไฟแสดงสถานะ (Pilot Lamp) พัดลมระบายอากาศ และซีลยางประตูตู้ ปิดล็อกประตูตู้ให้เรียบร้อย',
+                role: 'ช่างไฟฟ้า',
+                duration: '15 นาที',
+                type: 'normal',
+                record: 'แบบฟอร์ม PM-EL-01',
+                note: 'ห้ามใช้น้ำยาทำความสะอาดที่นำไฟฟ้า'
+              },
+              {
+                id: 's6',
+                title: 'สรุปผลและจัดเก็บเอกสาร',
+                detail: 'รวบรวมข้อมูลการตรวจวัด ส่งมอบรายงานให้หัวหน้าแผนกช่างตรวจสอบ และจัดเก็บเข้าแฟ้มประวัติเครื่องจักร (Equipment History)',
+                role: 'วิศวกรไฟฟ้า',
+                duration: '10 นาที',
+                type: 'normal',
+                record: 'รายงานสรุปประจำเดือน',
+                note: 'ส่งภายใน 2 วันทำการหลังตรวจเสร็จ'
+              }
+            ],
+            checklist: [
+              { id: 'c1', item: 'สภาพความสะอาดหน้าตู้ MDB และทางเข้าไม่ถูกกีดขวาง', criteria: 'สะอาด โล่ง ระยะห่างหน้าตู้ ≥ 1.0 ม.', frequency: 'รายเดือน', note: '' },
+              { id: 'c2', item: 'แรงดันไฟฟ้าระหว่างเฟส (L1-L2, L2-L3, L3-L1)', criteria: '380V – 400V (±5%)', frequency: 'รายเดือน', note: '' },
+              { id: 'c3', item: 'ค่าตัวประกอบกำลังไฟฟ้า (Power Factor)', criteria: 'ไม่ต่ำกว่า 0.85', frequency: 'รายเดือน', note: '' },
+              { id: 'c4', item: 'อุณหภูมิจุดต่อเบรกเกอร์และบัสบาร์ (Thermoscan)', criteria: 'ไม่เกิน 70°C และ ΔT ≤ 15°C', frequency: 'รายเดือน', note: '' },
+              { id: 'c5', item: 'ไฟแสดงสถานะ Pilot Lamp และป้ายเตือนอันตราย', criteria: 'ติดครบทุกเฟส ป้ายชัดเจน', frequency: 'รายเดือน', note: '' },
+              { id: 'c6', item: 'แผ่นยางฉนวนหน้าตู้และถังดับเพลิงชนิด CO2', criteria: 'อยู่ในสภาพสมบูรณ์ ไม่หมดอายุ', frequency: 'รายเดือน', note: '' }
+            ],
+            kpis: [
+              { name: 'อัตราการปฏิบัติตามแผนตรวจเช็กระบบไฟฟ้า (PM Compliance)', target: '100% ของรอบรายเดือน', method: 'ตรวจสอบจากใบงาน PM-EL-01 เทียบแผนประจำปี' },
+              { name: 'จำนวนครั้งไฟฟ้าดับฉุกเฉินจากความบกพร่องของตู้ MDB', target: '0 ครั้ง / ปี', method: 'สถิติการแจ้งซ่อมฉุกเฉิน (Breakdown Log)' }
+            ],
+            references: [
+              'กฎกระทรวงกำหนดมาตรฐานในการบริหารจัดการความปลอดภัยฯ เกี่ยวกับไฟฟ้า พ.ศ. 2558',
+              'มาตรฐานการติดตั้งทางไฟฟ้าสำหรับประเทศไทย (วสท.)',
+              'แบบฟอร์ม PM-EL-01: บันทึกการตรวจสอบตู้ MDB ประจำเดือน'
+            ],
+            history: [
+              { rev: '00', date: '2024-01-10', note: 'จัดทำเอกสารฉบับแรกเพื่อใช้งานภายในฝ่ายอาคารสถานที่', author: 'นายสมชาย ช่างไฟ' },
+              { rev: '01', date: '2025-01-12', note: 'เพิ่มขั้นตอนการตรวจด้วยกล้องถ่ายภาพความร้อน (Thermoscan)', author: 'นายสมชาย ช่างไฟ' },
+              { rev: '02', date: '2026-01-15', note: 'ปรับปรุงเกณฑ์ค่า ΔT และเพิ่มข้อกำหนดระบบ Buddy System', author: 'นายวิชัย บริหารงาน' }
+            ],
+            updatedAt: '2026-01-15'
+          },
+          {
+            id: 'sop-hv-001',
+            code: 'FM-HV-001',
+            title: 'การล้างและบำรุงรักษาเครื่องปรับอากาศแบบแยกส่วน (Split Type)',
+            category: 'hvac',
+            status: 'approved',
+            revision: '01',
+            effectiveDate: '2026-02-01',
+            reviewDate: '2027-02-01',
+            department: 'แผนกวิศวกรรมระบบปรับอากาศและสุขาภิบาล',
+            author: 'นายเอกชัย แอร์เย็น (ช่างระบบปรับอากาศ)',
+            reviewer: 'นายวิชัย บริหารงาน (หัวหน้าแผนกช่าง)',
+            approver: 'นางสาวสุดา ใจดี (ผู้จัดการฝ่ายอาคารสถานที่)',
+            purpose: 'เพื่อกำหนดขั้นตอนการล้างทำความสะอาดและตรวจเช็กเครื่องปรับอากาศแบบแยกส่วนอย่างถูกวิธี ช่วยรักษาคุณภาพอากาศภายในอาคาร (IAQ) ลดการใช้พลังงานไฟฟ้า และป้องกันปัญหาน้ำหยด',
+            scope: 'ใช้กับเครื่องปรับอากาศแบบ Split Type (Wall Type, Cassette Type, Floor/Ceiling) ทุกเครื่องภายในอาคารสำนักงานและพื้นที่ส่วนกลางตามแผนบำรุงรักษาทุก 6 เดือน',
+            definitions: [
+              { term: 'FCU (Fan Coil Unit)', meaning: 'ชุดคอยล์เย็นที่ติดตั้งภายในห้องทำหน้าที่แลกเปลี่ยนความร้อนและกระจายลมเย็น' },
+              { term: 'CDU (Condensing Unit)', meaning: 'ชุดคอยล์ร้อนที่ติดตั้งภายนอกอาคารทำหน้าที่ระบายความร้อนออกจากสารทำความเย็น' }
+            ],
+            tools: [
+              'เครื่องฉีดน้ำแรงดันสูง (ปรับแรงดันได้)',
+              'ผ้าใบกันน้ำสำหรับรองน้ำล้างแอร์',
+              'น้ำยาล้างคอยล์ชนิดไม่กัดกร่อนอลูมิเนียมฟิน',
+              'ชุดเกจวัดแรงดันน้ำยาแอร์ และแคลมป์มิเตอร์',
+              'เทอร์โมมิเตอร์วัดอุณหภูมิลมเข้า-ออก'
+            ],
+            ppe: [
+              'แว่นตานิรภัย',
+              'หน้ากากกันฝุ่น / N95',
+              'ถุงมือผ้า / กันบาด',
+              'รองเท้านิรภัย (Safety Shoes)'
+            ],
+            warnings: [
+              { level: 'danger', text: 'ต้องปิดเบรกเกอร์เครื่องปรับอากาศและถอดแผงวงจร PCB หรือคลุมพลาสติกกันน้ำอย่างมิดชิดทุกครั้งก่อนฉีดล้าง' },
+              { level: 'warning', text: 'หลีกเลี่ยงการใช้น้ำยาที่มีฤทธิ์กรดรุนแรงเพราะจะกัดกร่อนครีบระบายความร้อนและปล่อยไอระเหยที่เป็นอันตราย' }
+            ],
+            steps: [
+              {
+                id: 'hv1',
+                title: 'ทดสอบการทำงานก่อนล้างและตัดกระแสไฟ',
+                detail: 'เปิดแอร์วัดอุณหภูมิลมเข้า-ออก ฟังเสียงผิดปกติ ตรวจสอบกระแสไฟฟ้า จากนั้นปิดเบรกเกอร์และคลุมเฟอร์นิเจอร์ใต้เครื่องปรับอากาศด้วยผ้าใบ',
+                role: 'ช่างระบบปรับอากาศ',
+                duration: '10 นาที',
+                type: 'safety',
+                record: 'ใบตรวจเช็ก PM-HV-01',
+                note: 'ถ่ายภาพสภาพหน้างานก่อนเริ่มปฏิบัติงาน'
+              },
+              {
+                id: 'hv2',
+                title: 'ถอดหน้ากาก ฟิลเตอร์ และติดตั้งผ้าใบกันน้ำ',
+                detail: 'ถอดหน้ากากครอบคอยล์เย็น แผ่นกรองอากาศ และรางน้ำทิ้ง นำไปล้างด้วยน้ำสะอาดและผึ่งลมให้แห้ง ติดตั้งผ้าใบรองน้ำทิ้งรอบตัวเครื่อง FCU',
+                role: 'ช่างระบบปรับอากาศ',
+                duration: '15 นาที',
+                type: 'normal',
+                record: '',
+                note: 'ห้ามตากแผ่นกรองอากาศกลางแดดจัด'
+              },
+              {
+                id: 'hv3',
+                title: 'ล้างแผงคอยล์เย็นและเป่าไล่สิ่งอุดตันท่อน้ำทิ้ง',
+                detail: 'ฉีดน้ำสะอาดล้างฝุ่นและคราบเมือกบนแผงคอยล์เย็นและโบเวอร์ (Blower) เป่าไล่ท่อน้ำทิ้งเพื่อป้องกันการอุดตันและน้ำหยด',
+                role: 'ช่างระบบปรับอากาศ',
+                duration: '25 นาที',
+                type: 'normal',
+                record: '',
+                note: 'ปรับหัวฉีดให้ขนานแนวครีบเพื่อป้องกันฟินล้ม'
+              },
+              {
+                id: 'hv4',
+                title: 'ล้างแผงคอยล์ร้อน (CDU) ภายนอกอาคาร',
+                detail: 'ฉีดล้างครีบระบายความร้อนจากด้านในออกด้านนอก และตรวจเช็กความแน่นของฐานตั้ง คอมเพรสเซอร์ และสายไฟ',
+                role: 'ช่างระบบปรับอากาศ',
+                duration: '20 นาที',
+                type: 'normal',
+                record: '',
+                note: 'ระวังไม่ให้น้ำกระเด็นเข้ากล่องควบคุมไฟฟ้า'
+              },
+              {
+                id: 'hv5',
+                title: 'ประกอบกลับ ทดสอบการทำงานและวัดค่า',
+                detail: 'เช็ดให้แห้ง ประกอบชิ้นส่วนกลับเข้าที่ เปิดเบรกเกอร์ทดสอบเครื่อง 15 นาที วัดกระแสไฟฟ้า อุณหภูมิลมจ่าย (ΔT ≥ 8–10°C) และตรวจการไหลของน้ำทิ้ง',
+                role: 'ช่างระบบปรับอากาศ',
+                duration: '20 นาที',
+                type: 'check',
+                record: 'ใบตรวจเช็ก PM-HV-01',
+                note: 'เก็บกวาดพื้นที่ให้สะอาดเรียบร้อยเหมือนเดิม'
+              }
+            ],
+            checklist: [
+              { id: 'hvc1', item: 'ความสะอาดแผงคอยล์เย็น โบเวอร์ และแผ่นกรองอากาศ', criteria: 'ไม่มีฝุ่นสะสมหรือคราบเมือก', frequency: 'ทุก 6 เดือน', note: '' },
+              { id: 'hvc2', item: 'การระบายน้ำของท่อน้ำทิ้ง', criteria: 'น้ำไหลสะดวก ไม่มีน้ำขังหรือหยด', frequency: 'ทุก 6 เดือน', note: '' },
+              { id: 'hvc3', item: 'ผลต่างอุณหภูมิลมเข้า-ออก (ΔT)', criteria: '8°C – 12°C', frequency: 'ทุก 6 เดือน', note: '' },
+              { id: 'hvc4', item: 'กระแสไฟฟ้าทำงานเทียบค่า Nameplate', criteria: 'ไม่เกินพิกัดที่ระบุบนเครื่อง', frequency: 'ทุก 6 เดือน', note: '' }
+            ],
+            kpis: [
+              { name: 'อัตราการล้างแอร์ตรงตามแผน PM', target: '≥ 98% ต่อรอบ', method: 'รายงานปิดงานระบบปรับอากาศ' },
+              { name: 'อัตราการแจ้งซ่อมซ้ำเรื่องน้ำหยดภายใน 30 วันหลังล้าง', target: '≤ 2% ของเครื่องทั้งหมด', method: 'สถิติใบแจ้งซ่อมหลัง PM' }
+            ],
+            references: [
+              'คู่มือผู้ผลิตเครื่องปรับอากาศแต่ละรุ่น',
+              'แบบฟอร์ม PM-HV-01: บันทึกผลการล้างและตรวจเช็กเครื่องปรับอากาศ'
+            ],
+            history: [
+              { rev: '00', date: '2025-01-20', note: 'ออกคู่มือฉบับแรก', author: 'นายเอกชัย แอร์เย็น' },
+              { rev: '01', date: '2026-02-01', note: 'เพิ่มเกณฑ์ตรวจวัด ΔT และขั้นตอนถ่ายภาพก่อน-หลังล้าง', author: 'นายเอกชัย แอร์เย็น' }
+            ],
+            updatedAt: '2026-02-01'
+          },
+          {
+            id: 'sop-sf-001',
+            code: 'FM-SF-001',
+            title: 'การตรวจสอบถังดับเพลิงและอุปกรณ์แจ้งเหตุเพลิงไหม้ประจำเดือน',
+            category: 'safety',
+            status: 'review',
+            revision: '01',
+            effectiveDate: '2026-03-01',
+            reviewDate: '2027-03-01',
+            department: 'แผนกความปลอดภัยและระบบอัคคีภัย',
+            author: 'นายเกรียงไกร ปลอดภัย (จป.วิชาชีพ)',
+            reviewer: 'นายวิชัย บริหารงาน (หัวหน้าแผนกช่าง)',
+            approver: 'นางสาวสุดา ใจดี (ผู้จัดการฝ่ายอาคารสถานที่)',
+            purpose: 'เพื่อให้มั่นใจว่าถังดับเพลิงเคลื่อนที่ ตู้สายฉีดน้ำดับเพลิง และอุปกรณ์แจ้งเหตุเพลิงไหม้ทั้งหมดอยู่ในสภาพพร้อมใช้งานตลอดเวลา ลดความสูญเสียหากเกิดเหตุฉุกเฉิน',
+            scope: 'ครอบคลุมถังดับเพลิงทุกชนิด อุปกรณ์ Manual Pull Station ป้ายทางออกฉุกเฉิน และไฟแสงสว่างฉุกเฉินทุกชั้นภายในอาคาร',
+            definitions: [
+              { term: 'Dry Chemical', meaning: 'ถังดับเพลิงชนิดผงเคมีแห้ง ใช้ได้กับไฟประเภท A, B, C' },
+              { term: 'CO2', meaning: 'ถังดับเพลิงชนิดก๊าซคาร์บอนไดออกไซด์ เหมาะกับห้องไฟฟ้าและอุปกรณ์อิเล็กทรอนิกส์' }
+            ],
+            tools: [
+              'ผังตำแหน่งถังดับเพลิงประจำชั้น',
+              'บัตรบันทึกการตรวจสอบถังดับเพลิง (Inspection Tag)',
+              'ปากกาเคมีกันน้ำ และกล้องถ่ายรูป'
+            ],
+            ppe: [
+              'รองเท้านิรภัย (Safety Shoes)',
+              'เสื้อสะท้อนแสง'
+            ],
+            warnings: [
+              { level: 'warning', text: 'ห้ามเคลื่อนย้ายถังดับเพลิงออกจากจุดติดตั้งโดยไม่มีถังสำรองมาวางทดแทน' },
+              { level: 'info', text: 'หากพบสลักนิรภัยขาด เข็มเกจไม่อยู่ในโซนสีเขียว หรือตัวถังผุกร่อน ต้องติดป้ายชำรุดและแจ้งเปลี่ยนภายใน 24 ชั่วโมง' }
+            ],
+            steps: [
+              {
+                id: 'sf1',
+                title: 'ตรวจสอบตำแหน่งและการเข้าถึง',
+                detail: 'เดินตรวจตามผังชั้น ตรวจสอบว่าถังดับเพลิงอยู่ครบ ป้ายสัญลักษณ์ชัดเจน และไม่มีสิ่งของวางกีดขวางในระยะ 1 เมตร',
+                role: 'เจ้าหน้าที่อาคาร / จป.',
+                duration: '20 นาที',
+                type: 'check',
+                record: 'ผังตรวจเช็ก SF-01',
+                note: 'ถ่ายภาพหากมีสิ่งของกีดขวางเพื่อแจ้งหน่วยงานเจ้าของพื้นที่'
+              },
+              {
+                id: 'sf2',
+                title: 'ตรวจสภาพภายนอกและเกจวัดแรงดัน',
+                detail: 'ตรวจเข็มมาตรวัดความดัน (ต้องชี้ในแถบสีเขียว) สลักนิรภัย ซีลล็อก สายฉีด หัวฉีด และความสมบูรณ์ของตัวถังไม่เป็นสนิมหรือบุบ',
+                role: 'เจ้าหน้าที่อาคาร / จป.',
+                duration: '30 นาที',
+                type: 'check',
+                record: 'บัตร Inspection Tag',
+                note: 'สำหรับถังชนิดผงเคมีแห้ง ให้พลิกคว่ำเบาๆ เพื่อไม่ให้ผงเคมีจับตัวเป็นก้อน'
+              },
+              {
+                id: 'sf3',
+                title: 'พบถังดับเพลิงชำรุดหรือหมดอายุหรือไม่?',
+                detail: 'หากไม่ผ่านเกณฑ์ ให้เปลี่ยนถังสำรองมาติดตั้งแทนทันทีและส่งซ่อม/อัดบรรจุใหม่ หากผ่านให้เซ็นชื่อลงวันที่ในบัตร Inspection Tag',
+                role: 'จป.วิชาชีพ',
+                duration: '10 นาที',
+                type: 'decision',
+                record: 'ใบส่งซ่อม/เปลี่ยนถัง',
+                note: 'ต้องเปลี่ยนถังทดแทนภายใน 24 ชั่วโมง'
+              },
+              {
+                id: 'sf4',
+                title: 'ตรวจไฟฉุกเฉินและป้ายทางหนีไฟ',
+                detail: 'กดปุ่ม Test บนโคมไฟฉุกเฉิน ตรวจสอบความสว่างของป้าย Exit และตรวจความพร้อมของ Manual Pull Station',
+                role: 'เจ้าหน้าที่อาคาร / จป.',
+                duration: '20 นาที',
+                type: 'safety',
+                record: 'แบบฟอร์ม SF-02',
+                note: 'ประสานแผนกไฟฟ้าหากพบไฟฉุกเฉินไม่ติด'
+              }
+            ],
+            checklist: [
+              { id: 'sfc1', item: 'ไม่มีสิ่งกีดขวางหน้าถังดับเพลิงและตู้สายฉีดน้ำ', criteria: 'โล่ง เข้าถึงได้ภายใน 5 วินาที', frequency: 'รายเดือน', note: '' },
+              { id: 'sfc2', item: 'เข็มมาตรวัดความดัน (Pressure Gauge)', criteria: 'ชี้ในช่องสีเขียว', frequency: 'รายเดือน', note: '' },
+              { id: 'sfc3', item: 'สลักนิรภัยและสายรัดพลาสติก', criteria: 'อยู่ครบ ไม่ขาดหลุด', frequency: 'รายเดือน', note: '' },
+              { id: 'sfc4', item: 'สายฉีด หัวฉีด และตัวถัง', criteria: 'ไม่แตกร้าว ไม่บุบ ไม่เป็นสนิม', frequency: 'รายเดือน', note: '' },
+              { id: 'sfc5', item: 'โคมไฟฉุกเฉินและป้ายทางออก', criteria: 'ติดสว่างเมื่อทดสอบปุ่ม Test', frequency: 'รายเดือน', note: '' }
+            ],
+            kpis: [
+              { name: 'ความพร้อมใช้งานของถังดับเพลิงทุกจุด', target: '100%', method: 'ผลตรวจเช็กประจำเดือนเทียบทะเบียน' },
+              { name: 'ระยะเวลาแก้ไขถังดับเพลิงชำรุด', target: 'ภายใน 24 ชั่วโมง', method: 'ใบงานเปลี่ยนถังสำรอง' }
+            ],
+            references: [
+              'กฎกระทรวงว่าด้วยระบบป้องกันและระงับอัคคีภัยในสถานประกอบกิจการ',
+              'มาตรฐาน วสท. ด้านระบบป้องกันอัคคีภัย'
+            ],
+            history: [
+              { rev: '00', date: '2025-02-10', note: 'จัดทำฉบับแรก', author: 'นายเกรียงไกร ปลอดภัย' },
+              { rev: '01', date: '2026-03-01', note: 'รวมการตรวจไฟฉุกเฉินและป้ายทางหนีไฟเข้าในรอบเดียวกัน', author: 'นายเกรียงไกร ปลอดภัย' }
+            ],
+            updatedAt: '2026-03-01'
+          },
+          {
+            id: 'sop-mn-001',
+            code: 'FM-MN-001',
+            title: 'กระบวนการรับแจ้งซ่อมและดำเนินการซ่อมบำรุงอาคารสถานที่',
+            category: 'maintenance',
+            status: 'approved',
+            revision: '03',
+            effectiveDate: '2026-01-05',
+            reviewDate: '2027-01-05',
+            department: 'ฝ่ายอาคารสถานที่และบริการกลาง',
+            author: 'นางสาวณัฐพร ประสานงาน (เจ้าหน้าที่ธุรการฝ่ายฯ)',
+            reviewer: 'นายวิชัย บริหารงาน (หัวหน้าแผนกช่าง)',
+            approver: 'นางสาวสุดา ใจดี (ผู้จัดการฝ่ายอาคารสถานที่)',
+            purpose: 'เพื่อกำหนดขั้นตอนและกรอบเวลาการให้บริการ (SLA) ตั้งแต่การรับแจ้งซ่อม การจัดลำดับความสำคัญ การเข้าแก้ไข จนถึงการตรวจรับและปิดงานซ่อมบำรุงอาคารสถานที่',
+            scope: 'ครอบคลุมการแจ้งซ่อมทุกประเภทจากผู้ใช้อาคาร ทั้งงานไฟฟ้า ประปา แอร์ โยธา ประตู-หน้าต่าง และเฟอร์นิเจอร์',
+            definitions: [
+              { term: 'SLA (Service Level Agreement)', meaning: 'ข้อตกลงระดับการให้บริการ เช่น งานฉุกเฉินเข้าหน้างานภายใน 15 นาที' },
+              { term: 'CM (Corrective Maintenance)', meaning: 'การซ่อมบำรุงเชิงแก้ไขเมื่ออุปกรณ์เกิดการชำรุดเสียหาย' }
+            ],
+            tools: [
+              'ระบบแจ้งซ่อม (Helpdesk / Line OA / แบบฟอร์ม FM-WR-01)',
+              'ชุดเครื่องมือช่างพื้นฐานประจำรถเข็นบริการ',
+              'กล้องถ่ายภาพสำหรับบันทึกก่อนและหลังซ่อม'
+            ],
+            ppe: [
+              'รองเท้านิรภัย (Safety Shoes)',
+              'ถุงมือผ้า / กันบาด',
+              'แว่นตานิรภัย'
+            ],
+            warnings: [
+              { level: 'info', text: 'งานฉุกเฉินที่มีผลต่อความปลอดภัย เช่น ไฟช็อต ท่อน้ำแตก ลิฟต์ค้าง ต้องเข้าควบคุมพื้นที่ทันทีภายใน 15 นาที' }
+            ],
+            steps: [
+              {
+                id: 'mn1',
+                title: 'รับแจ้งซ่อมและออกเลขที่ใบงาน (Ticket)',
+                detail: 'บันทึกข้อมูลผู้แจ้ง สถานที่ อาการชำรุด และแนบรูปถ่าย (ถ้ามี) จัดระดับความเร่งด่วน: วิกฤต (P1), เร่งด่วน (P2), ปกติ (P3)',
+                role: 'เจ้าหน้าที่ Helpdesk',
+                duration: '5 นาที',
+                type: 'normal',
+                record: 'ใบแจ้งซ่อม FM-WR-01',
+                note: 'แจ้งเลขที่ใบงานกลับไปยังผู้แจ้งทันที'
+              },
+              {
+                id: 'mn2',
+                title: 'จ่ายงานและเข้าตรวจสอบหน้างาน',
+                detail: 'หัวหน้าช่างมอบหมายช่างที่เหมาะสมเข้าตรวจหน้างานตาม SLA (P1 ≤ 15 นาที, P2 ≤ 2 ชม., P3 ≤ 1 วันทำการ)',
+                role: 'หัวหน้าแผนกช่าง / ช่างเทคนิค',
+                duration: '15–60 นาที',
+                type: 'check',
+                record: 'ระบบ Ticket',
+                note: 'ถ่ายภาพสภาพความเสียหายก่อนดำเนินการ'
+              },
+              {
+                id: 'mn3',
+                title: 'ดำเนินการเองได้หรือต้องเบิกอะไหล่/จ้างภายนอก?',
+                detail: 'หากซ่อมได้ทันทีให้ดำเนินการแก้ไขและทดสอบใช้งาน หากต้องสั่งอะไหล่หรือจ้างผู้รับเหมา ให้จัดทำใบขออนุมัติและแจ้งกำหนดการแก่ผู้แจ้ง',
+                role: 'หัวหน้าแผนกช่าง',
+                duration: '10 นาที',
+                type: 'decision',
+                record: 'ใบขออนุมัติซื้อ / PO',
+                note: 'ควบคุมพื้นที่ปลอดภัยชั่วคราวระหว่างรออะไหล่'
+              },
+              {
+                id: 'mn4',
+                title: 'ดำเนินการซ่อมแซมและทำความสะอาดพื้นที่',
+                detail: 'ทำการซ่อมแซมตามมาตรฐานวิชาชีพ ทดสอบการใช้งานร่วมกับผู้แจ้ง และเก็บกวาดเศษวัสดุออกจากพื้นที่',
+                role: 'ช่างเทคนิค',
+                duration: '30–120 นาที',
+                type: 'normal',
+                record: 'ภาพถ่ายหลังซ่อม',
+                note: 'ห้ามทิ้งเศษวัสดุไว้หน้างาน'
+              },
+              {
+                id: 'mn5',
+                title: 'ตรวจรับงานและปิดใบงาน (Close Ticket)',
+                detail: 'ให้ผู้แจ้งลงนามรับมอบงานหรือยืนยันผ่านระบบ พร้อมแบบประเมินความพึงพอใจ บันทึกต้นทุนอะไหล่และชั่วโมงทำงาน',
+                role: 'เจ้าหน้าที่ Helpdesk',
+                duration: '5 นาที',
+                type: 'normal',
+                record: 'ผลประเมินความพึงพอใจ',
+                note: 'สรุปรายงานซ่อมบำรุงประจำเดือน'
+              }
+            ],
+            checklist: [
+              { id: 'mnc1', item: 'ออกเลขที่ใบงานและแจ้งกลับผู้แจ้ง', criteria: 'ภายใน 15 นาทีในเวลางาน', frequency: 'ทุกใบงาน', note: '' },
+              { id: 'mnc2', item: 'ภาพถ่ายก่อนและหลังดำเนินการซ่อม', criteria: 'ครบถ้วนชัดเจน', frequency: 'ทุกใบงาน', note: '' },
+              { id: 'mnc3', item: 'ความสะอาดและความปลอดภัยหลังซ่อม', criteria: 'พื้นที่สะอาด ไม่มีอุปกรณ์หลงเหลือ', frequency: 'ทุกใบงาน', note: '' },
+              { id: 'mnc4', item: 'การยืนยันปิดงานจากผู้แจ้ง', criteria: 'ลงนามหรือยืนยันออนไลน์ครบ', frequency: 'ทุกใบงาน', note: '' }
+            ],
+            kpis: [
+              { name: 'อัตราการปิดงานซ่อมตรงตาม SLA', target: '≥ 92%', method: 'รายงาน Helpdesk รายเดือน' },
+              { name: 'คะแนนความพึงพอใจผู้ใช้อาคาร', target: '≥ 4.2 / 5.0', method: 'แบบสอบถามหลังปิดใบงาน' }
+            ],
+            references: [
+              'คู่มือระดับการให้บริการ (SLA) ฝ่ายอาคารสถานที่',
+              'แบบฟอร์ม FM-WR-01: ใบแจ้งซ่อมและส่งมอบงาน'
+            ],
+            history: [
+              { rev: '00', date: '2023-05-01', note: 'ออกคู่มือฉบับแรก', author: 'นางสาวณัฐพร ประสานงาน' },
+              { rev: '01', date: '2024-06-15', note: 'เพิ่มช่องทางแจ้งซ่อมผ่าน Line OA', author: 'นางสาวณัฐพร ประสานงาน' },
+              { rev: '02', date: '2025-01-10', note: 'กำหนดระดับความเร่งด่วน P1 / P2 / P3', author: 'นายวิชัย บริหารงาน' },
+              { rev: '03', date: '2026-01-05', note: 'ปรับปรุงเกณฑ์ SLA และแบบประเมินความพึงพอใจ', author: 'นางสาวณัฐพร ประสานงาน' }
+            ],
+            updatedAt: '2026-01-05'
+          },
+          {
+            id: 'sop-hk-001',
+            code: 'FM-HK-001',
+            title: 'มาตรฐานการทำความสะอาดห้องน้ำและพื้นที่ส่วนกลาง',
+            category: 'housekeeping',
+            status: 'draft',
+            revision: '00',
+            effectiveDate: '2026-04-01',
+            reviewDate: '2027-04-01',
+            department: 'แผนกบริการความสะอาดและภูมิทัศน์',
+            author: 'นางสมหญิง สะอาดดี (หัวหน้าแม่บ้าน)',
+            reviewer: 'นางสาวสุดา ใจดี (ผู้จัดการฝ่ายอาคารสถานที่)',
+            approver: 'นางสาวสุดา ใจดี (ผู้จัดการฝ่ายอาคารสถานที่)',
+            purpose: 'เพื่อสร้างมาตรฐานความสะอาด สุขอนามัย และความปลอดภัยในการใช้ห้องน้ำและพื้นที่ส่วนกลางให้สม่ำเสมอทุกช่วงเวลา',
+            scope: 'ห้องน้ำชาย-หญิง ห้องน้ำผู้พิการ โถงลิฟต์ บันไดหนีไฟ และพื้นที่รับรองทุกชั้นในอาคาร',
+            definitions: [
+              { term: 'Color Coding ผ้าเช็ด', meaning: 'ระบบแยกสีผ้าและอุปกรณ์เพื่อป้องกันการปนเปื้อนข้าม (แดง=โถสุขภัณฑ์, เหลือง=อ่างล้างหน้า, น้ำเงิน=กระจก/โต๊ะ, เขียว=ทั่วไป)' }
+            ],
+            tools: [
+              'รถเข็นแม่บ้านพร้อมป้ายเตือนพื้นเปียก',
+              'ผ้าไมโครไฟเบอร์แยกสีตามมาตรฐาน',
+              'ไม้ถูพื้น (Mop) และถังบีบน้ำแยกสี',
+              'น้ำยาทำความสะอาดและฆ่าเชื้อที่ได้มาตรฐาน อย.'
+            ],
+            ppe: [
+              'ถุงมือผ้า / กันบาด',
+              'หน้ากากกันฝุ่น / N95',
+              'รองเท้านิรภัย (Safety Shoes)'
+            ],
+            warnings: [
+              { level: 'danger', text: 'ห้ามนำน้ำยาล้างห้องน้ำที่มีส่วนผสมของกรดมาผสมกับน้ำยาฟอกขาว (คลอรีน) โดยเด็ดขาด เพราะจะเกิดก๊าซพิษอันตราย' },
+              { level: 'warning', text: 'ต้องวางป้ายเตือน "ระวังพื้นเปียก" ให้เห็นชัดเจนทุกครั้งก่อนถูพื้น และเก็บเมื่อพื้นแห้งสนิทแล้วเท่านั้น' }
+            ],
+            steps: [
+              {
+                id: 'hk1',
+                title: 'วางป้ายเตือนและเตรียมน้ำยาทำความสะอาด',
+                detail: 'วางป้ายเตือนพื้นเปียกหน้าทางเข้า สวมถุงมือยางและหน้ากาก ตรวจปริมาณกระดาษชำระและสบู่เหลวที่ต้องเติม',
+                role: 'พนักงานทำความสะอาด',
+                duration: '5 นาที',
+                type: 'safety',
+                record: '',
+                note: 'เจือจางน้ำยาตามอัตราส่วนบนฉลาก'
+              },
+              {
+                id: 'hk2',
+                title: 'เก็บขยะและเติมวัสดุสิ้นเปลือง',
+                detail: 'มัดปากถุงขยะให้มิดชิด เปลี่ยนถุงใหม่ เติมกระดาษชำระ สบู่เหลวล้างมือ และน้ำยาดับกลิ่น',
+                role: 'พนักงานทำความสะอาด',
+                duration: '10 นาที',
+                type: 'normal',
+                record: '',
+                note: 'แยกขยะติดเชื้อหรือเศษของมีคมให้ถูกประเภท'
+              },
+              {
+                id: 'hk3',
+                title: 'ทำความสะอาดจากที่สูงลงต่ำและแยกสีอุปกรณ์',
+                detail: 'เช็ดกระจกและอ่างล้างหน้าด้วยผ้าสีเหลือง/น้ำเงิน ล้างโถสุขภัณฑ์และโถปัสสาวะด้วยแปรงและผ้าสีแดง เช็ดก๊อกน้ำและลูกบิดให้เงางาม',
+                role: 'พนักงานทำความสะอาด',
+                duration: '20 นาที',
+                type: 'normal',
+                record: '',
+                note: 'ห้ามใช้ผ้าสีเดียวกันข้ามโซน'
+              },
+              {
+                id: 'hk4',
+                title: 'ถูพื้นและตรวจรับความเรียบร้อย',
+                detail: 'ถูพื้นจากด้านในสุดออกสู่ประตู รอจนพื้นแห้ง ตรวจกลิ่น ความเรียบร้อย และลงนามเวลาที่ปฏิบัติงานในตารางหลังประตูห้องน้ำ',
+                role: 'พนักงานทำความสะอาด / หัวหน้าแม่บ้าน',
+                duration: '10 นาที',
+                type: 'check',
+                record: 'ตารางตรวจเช็กหลังประตู HK-01',
+                note: 'ตรวจเช็กทุก 2 ชั่วโมงในช่วงเวลาทำการ'
+              }
+            ],
+            checklist: [
+              { id: 'hkc1', item: 'กระจก เคาน์เตอร์ และอ่างล้างหน้าสะอาดไม่มีคราบน้ำ', criteria: 'สะอาดใส ไร้คราบสบู่', frequency: 'ทุก 2 ชม.', note: '' },
+              { id: 'hkc2', item: 'โถสุขภัณฑ์และพื้นแห้ง ไม่มีกลิ่นอับ', criteria: 'สะอาด แห้ง ไม่มีกลิ่นไม่พึงประสงค์', frequency: 'ทุก 2 ชม.', note: '' },
+              { id: 'hkc3', item: 'กระดาษชำระและสบู่เหลว', criteria: 'มีปริมาณไม่น้อยกว่า 30%', frequency: 'ทุก 2 ชม.', note: '' },
+              { id: 'hkc4', item: 'ถังขยะและป้ายลงเวลา', criteria: 'ขยะไม่ล้น ลงนามครบถ้วน', frequency: 'ทุก 2 ชม.', note: '' }
+            ],
+            kpis: [
+              { name: 'คะแนนสุ่มตรวจความสะอาดประจำสัปดาห์', target: '≥ 90 คะแนน / 100', method: 'หัวหน้าแม่บ้านและเจ้าหน้าที่อาคารสุ่มตรวจ' }
+            ],
+            references: [
+              'มาตรฐานการแยกสีผ้าและอุปกรณ์ทำความสะอาด (Color Coding Chart)',
+              'เอกสารข้อมูลความปลอดภัยสารเคมี (SDS) ของน้ำยาทุกชนิด'
+            ],
+            history: [
+              { rev: '00', date: '2026-03-10', note: 'จัดทำร่างคู่มือเพื่อนำเสนอผู้จัดการฝ่ายพิจารณา', author: 'นางสมหญิง สะอาดดี' }
+            ],
+            updatedAt: '2026-03-10'
+          }
+        ];
+      }
+
+      const TEMPLATES = [
+        {
+          id: 'pm',
+          title: 'งานบำรุงรักษาเชิงป้องกัน (PM)',
+          desc: 'เหมาะสำหรับงานตรวจเช็กระบบไฟฟ้า แอร์ ปั๊มน้ำ ลิฟต์ เครื่องกำเนิดไฟฟ้า',
+          category: 'electrical',
+          defaults: {
+            purpose: 'เพื่อกำหนดแนวทางการตรวจสอบและบำรุงรักษาเชิงป้องกันอย่างสม่ำเสมอ ลดโอกาสเกิดเหตุขัดข้องฉุกเฉิน และยืดอายุการใช้งานอุปกรณ์',
+            scope: 'ครอบคลุมอุปกรณ์และระบบที่ระบุในแผนบำรุงรักษาประจำปีของฝ่ายอาคารสถานที่',
+            steps: [
+              { id: 't1', title: 'เตรียมความพร้อมและตรวจสอบความปลอดภัย', detail: 'ตรวจใบอนุญาตทำงาน เตรียมเครื่องมือวัด และสวม PPE ครบถ้วน', role: 'ช่างเทคนิค', duration: '15 นาที', type: 'safety', record: 'ใบ Work Permit', note: '' },
+              { id: 't2', title: 'ตรวจสภาพทั่วไปและบันทึกค่าการทำงาน', detail: 'ตรวจสอบเสียง กลิ่น ความร้อน และวัดค่าทางเทคนิคเทียบเกณฑ์มาตรฐาน', role: 'ช่างเทคนิค', duration: '20 นาที', type: 'check', record: 'ใบตรวจเช็ก PM', note: '' },
+              { id: 't3', title: 'พบความผิดปกติหรือไม่?', detail: 'หากพบค่าเกินมาตรฐาน ให้เปิดใบแจ้งซ่อม CM หรือแก้ไขตามขั้นตอน', role: 'วิศวกร / หัวหน้าช่าง', duration: '5 นาที', type: 'decision', record: 'ใบแจ้งซ่อม CM', note: '' },
+              { id: 't4', title: 'ทำความสะอาด ปรับตั้ง และสรุปผล', detail: 'ทำความสะอาดอุปกรณ์ คืนสภาพพื้นที่ และจัดเก็บรายงานตรวจเช็ก', role: 'ช่างเทคนิค', duration: '15 นาที', type: 'normal', record: 'รายงาน PM', note: '' }
+            ],
+            checklist: [
+              { id: 'tc1', item: 'สภาพความสะอาดและความสมบูรณ์ภายนอก', criteria: 'สะอาด ไม่ชำรุด', frequency: 'รายเดือน', note: '' },
+              { id: 'tc2', item: 'ค่าการวัดเทียบเกณฑ์มาตรฐาน', criteria: 'อยู่ในช่วงที่ผู้ผลิตกำหนด', frequency: 'รายเดือน', note: '' }
+            ],
+            ppe: ['หมวกนิรภัย (Safety Helmet)', 'รองเท้านิรภัย (Safety Shoes)', 'แว่นตานิรภัย']
+          }
+        },
+        {
+          id: 'cm',
+          title: 'งานรับแจ้งซ่อม/แก้ไข (CM)',
+          desc: 'เหมาะสำหรับขั้นตอนบริการผู้ใช้อาคาร รับแจ้งซ่อม ประเมินหน้างาน และปิดงาน',
+          category: 'maintenance',
+          defaults: {
+            purpose: 'เพื่อกำหนดขั้นตอนการรับแจ้งและแก้ไขงานซ่อมบำรุงอาคารอย่างรวดเร็ว ปลอดภัย และได้มาตรฐาน',
+            scope: 'ใช้สำหรับงานแจ้งซ่อมจากหน่วยงานภายในและผู้ใช้อาคารทุกพื้นที่',
+            steps: [
+              { id: 't1', title: 'รับแจ้งและออกเลขที่ใบงาน', detail: 'บันทึกอาการ สถานที่ ความเร่งด่วน และแจ้งกลับผู้แจ้ง', role: 'เจ้าหน้าที่ Helpdesk', duration: '5 นาที', type: 'normal', record: 'ใบแจ้งซ่อม', note: '' },
+              { id: 't2', title: 'เข้าตรวจสอบหน้างานและประเมิน', detail: 'ตรวจสอบสาเหตุความเสียหาย ถ่ายภาพก่อนซ่อม และวางแผนแก้ไข', role: 'ช่างเทคนิค', duration: '20 นาที', type: 'check', record: 'ภาพถ่ายก่อนซ่อม', note: '' },
+              { id: 't3', title: 'ดำเนินการซ่อมแซมและทดสอบ', detail: 'แก้ไขตามมาตรฐานความปลอดภัยและทดสอบใช้งานร่วมกับผู้แจ้ง', role: 'ช่างเทคนิค', duration: '60 นาที', type: 'normal', record: 'ภาพถ่ายหลังซ่อม', note: '' },
+              { id: 't4', title: 'ส่งมอบและปิดใบงาน', detail: 'เก็บกวาดพื้นที่ ให้ผู้แจ้งยืนยันรับงาน และบันทึกประวัติ', role: 'เจ้าหน้าที่ Helpdesk', duration: '5 นาที', type: 'normal', record: 'แบบประเมิน', note: '' }
+            ],
+            checklist: [
+              { id: 'tc1', item: 'เข้าหน้างานตรงตามเวลา SLA', criteria: 'ผ่านเกณฑ์เวลาที่กำหนด', frequency: 'ทุกใบงาน', note: '' },
+              { id: 'tc2', item: 'ทดสอบการใช้งานและเก็บกวาดพื้นที่', criteria: 'ใช้งานได้ปกติ พื้นที่สะอาด', frequency: 'ทุกใบงาน', note: '' }
+            ],
+            ppe: ['รองเท้านิรภัย (Safety Shoes)', 'ถุงมือผ้า / กันบาด']
+          }
+        },
+        {
+          id: 'safety',
+          title: 'งานตรวจสอบความปลอดภัย/อัคคีภัย',
+          desc: 'เหมาะสำหรับงานตรวจถังดับเพลิง ประตูหนีไฟ ไฟฉุกเฉิน ระบบแจ้งเหตุ',
+          category: 'safety',
+          defaults: {
+            purpose: 'เพื่อให้อุปกรณ์ความปลอดภัยและระบบป้องกันอัคคีภัยพร้อมใช้งานตลอดเวลา',
+            scope: 'พื้นที่อาคารทั้งหมดและจุดติดตั้งอุปกรณ์ฉุกเฉินทุกชั้น',
+            steps: [
+              { id: 't1', title: 'ตรวจสอบเส้นทางและจุดติดตั้ง', detail: 'ตรวจความชัดเจนของป้ายสัญลักษณ์และไม่มีสิ่งกีดขวาง', role: 'จป. / เจ้าหน้าที่อาคาร', duration: '15 นาที', type: 'safety', record: 'ผังตรวจเช็ก', note: '' },
+              { id: 't2', title: 'ทดสอบสภาพอุปกรณ์', detail: 'ตรวจเกจวัด สภาพสายฉีด ซีลล็อก หรือกดปุ่มทดสอบการทำงาน', role: 'จป. / เจ้าหน้าที่อาคาร', duration: '30 นาที', type: 'check', record: 'บัตร Inspection Tag', note: '' },
+              { id: 't3', title: 'พบอุปกรณ์ชำรุดหรือไม่?', detail: 'ติดป้ายงดใช้และเปลี่ยนอุปกรณ์สำรองทันทีหากพบความบกพร่อง', role: 'จป.วิชาชีพ', duration: '10 นาที', type: 'decision', record: 'ใบแจ้งเปลี่ยน/ซ่อม', note: '' },
+              { id: 't4', title: 'บันทึกผลและรายงานผู้บริหาร', detail: 'สรุปผลการตรวจสอบประจำรอบและเก็บเอกสารอ้างอิง', role: 'จป.วิชาชีพ', duration: '10 นาที', type: 'normal', record: 'รายงานความปลอดภัย', note: '' }
+            ],
+            checklist: [
+              { id: 'tc1', item: 'ทางเข้า-ออกจุดติดตั้งโล่ง', criteria: 'ไม่มีสิ่งกีดขวาง', frequency: 'รายเดือน', note: '' },
+              { id: 'tc2', item: 'สถานะอุปกรณ์พร้อมใช้งาน', criteria: 'ผ่านเกณฑ์การทดสอบ', frequency: 'รายเดือน', note: '' }
+            ],
+            ppe: ['เสื้อสะท้อนแสง', 'รองเท้านิรภัย (Safety Shoes)']
+          }
+        },
+        {
+          id: 'hk',
+          title: 'งานความสะอาดและบริการอาคาร',
+          desc: 'เหมาะสำหรับงานแม่บ้าน ห้องน้ำ พื้นที่ส่วนกลาง คัดแยกขยะ และสวนหย่อม',
+          category: 'housekeeping',
+          defaults: {
+            purpose: 'เพื่อรักษามาตรฐานความสะอาด ความเรียบร้อย และสุขอนามัยของอาคารอย่างสม่ำเสมอ',
+            scope: 'พื้นที่ส่วนกลาง ห้องประชุม ห้องน้ำ และบริเวณรอบอาคาร',
+            steps: [
+              { id: 't1', title: 'เตรียมอุปกรณ์และวางป้ายเตือน', detail: 'เตรียมน้ำยา ผ้าแยกสี และวางป้ายเตือนพื้นที่กำลังปฏิบัติงาน', role: 'พนักงานบริการ', duration: '5 นาที', type: 'safety', record: '', note: '' },
+              { id: 't2', title: 'ดำเนินการทำความสะอาดตามลำดับ', detail: 'เก็บขยะ เช็ดทำความสะอาดจากที่สูงลงต่ำ และเติมวัสดุสิ้นเปลือง', role: 'พนักงานบริการ', duration: '30 นาที', type: 'normal', record: '', note: '' },
+              { id: 't3', title: 'ตรวจความเรียบร้อยและลงเวลา', detail: 'ตรวจสอบความสะอาด ความแห้ง และลงชื่อในใบกำกับงาน', role: 'หัวหน้าแม่บ้าน', duration: '10 นาที', type: 'check', record: 'ตารางตรวจเช็ก', note: '' }
+            ],
+            checklist: [
+              { id: 'tc1', item: 'ความสะอาดและความเรียบร้อยโดยรวม', criteria: 'ไม่มีฝุ่น คราบ หรือกลิ่นไม่พึงประสงค์', frequency: 'รายวัน', note: '' }
+            ],
+            ppe: ['ถุงมือผ้า / กันบาด', 'หน้ากากกันฝุ่น / N95']
+          }
+        },
+        {
+          id: 'blank',
+          title: 'เริ่มจากเอกสารว่าง',
+          desc: 'กำหนดหัวข้อ ขั้นตอน และแบบฟอร์มด้วยตนเองทั้งหมด',
+          category: 'plumbing',
+          defaults: {
+            purpose: '',
+            scope: '',
+            steps: [
+              { id: 't1', title: 'ขั้นตอนที่ 1', detail: '', role: '', duration: '', type: 'normal', record: '', note: '' }
+            ],
+            checklist: [],
+            ppe: []
+          }
+        }
+      ];
+
+      // State
+      let state = {
+        view: 'library', // 'library' | 'editor' | 'preview'
+        manuals: [],
+        settings: Object.assign({}, DEFAULT_SETTINGS),
+        activeManualId: null,
+        activeTab: 'info',
+        filters: { search: '', category: 'all', status: 'all' },
+        checklistRun: {} // { [manualId]: { [itemId]: 'pass'|'fail'|'na' } }
+      };
+
+      let confirmCallback = null;
+
+      // Helpers
+      function uid(prefix) {
+        return (prefix || 'id') + '-' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+      }
+
+      function esc(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function todayISO() {
+        const d = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+
+      function formatThaiDate(iso) {
+        if (!iso) return '-';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+        const y = parseInt(parts[0], 10);
+        const m = parseInt(parts[1], 10) - 1;
+        const d = parseInt(parts[2], 10);
+        if (isNaN(y) || isNaN(m) || isNaN(d)) return iso;
+        return d + ' ' + (months[m] || '') + ' ' + (y + 543);
+      }
+
+      function getCategoryMeta(id) {
+        return CATEGORIES.find(c => c.id === id) || CATEGORIES[0];
+      }
+
+      function getStatusMeta(id) {
+        return STATUS_META[id] || STATUS_META.draft;
+      }
+
+      function generateDocCode(categoryId) {
+        const cat = getCategoryMeta(categoryId);
+        const prefix = (state.settings.codePrefix || 'FM').toUpperCase();
+        const base = prefix + '-' + cat.code + '-';
+        let max = 0;
+        state.manuals.forEach(m => {
+          if (m.code && m.code.startsWith(base)) {
+            const num = parseInt(m.code.slice(base.length), 10);
+            if (!isNaN(num) && num > max) max = num;
+          }
+        });
+        return base + String(max + 1).padStart(3, '0');
+      }
+
+      function getActiveManual() {
+        return state.manuals.find(m => m.id === state.activeManualId) || null;
+      }
+
+      // Persistence
+      function loadData() {
+        try {
+          const savedSettings = localStorage.getItem(STORAGE_KEY_SETTINGS);
+          if (savedSettings) {
+            state.settings = Object.assign({}, DEFAULT_SETTINGS, JSON.parse(savedSettings));
+          }
+          const savedManuals = localStorage.getItem(STORAGE_KEY_MANUALS);
+          if (savedManuals) {
+            const parsed = JSON.parse(savedManuals);
+            if (Array.isArray(parsed) && parsed.length >= 0) {
+              state.manuals = parsed;
+              return;
+            }
+          }
+        } catch (e) {
+          // ignore storage errors
+        }
+        state.manuals = getDefaultManuals();
+      }
+
+      function saveData(silent) {
+        let storageError = false;
+        try {
+          localStorage.setItem(STORAGE_KEY_MANUALS, JSON.stringify(state.manuals));
+          localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(state.settings));
+        } catch (e) {
+          storageError = true;
+          showToast('พื้นที่จัดเก็บในเบราว์เซอร์เต็ม แนะนำให้สำรองข้อมูล JSON หรือลบรูปบางภาพออก', 'warning');
+        }
+        if (!silent && !storageError) {
+          showToast('บันทึกข้อมูลเรียบร้อยแล้ว', 'success');
+        }
+        const ind = document.getElementById('save-indicator');
+        if (ind) {
+          ind.innerHTML = storageError
+            ? '<span class="w-2 h-2 rounded-full bg-[var(--warning)]"></span> พื้นที่จัดเก็บเต็ม'
+            : '<span class="w-2 h-2 rounded-full bg-[var(--success)]"></span> บันทึกแล้ว ' +
+              new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+        }
+      }
+
+      function showToast(msg, type) {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const borderColor = type === 'error' ? 'var(--error)' : type === 'warning' ? 'var(--warning)' : 'var(--success)';
+        el.className = 'fade-in bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-lg px-3.5 py-2.5 text-xs sm:text-sm shadow-lg flex items-center gap-2';
+        el.style.borderLeft = '4px solid ' + borderColor;
+        el.innerHTML = '<span>' + esc(msg) + '</span>';
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 200ms ease';
+          setTimeout(() => el.remove(), 220);
+        }, 2600);
+      }
+
+      function openConfirm(title, message, onOk) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        confirmCallback = onOk;
+        document.getElementById('modal-confirm').classList.remove('hidden');
+      }
+
+      function closeConfirm() {
+        document.getElementById('modal-confirm').classList.add('hidden');
+        confirmCallback = null;
+      }
+
+      // ==================== IMAGE HELPERS ====================
+      const IMAGE_SIZES = {
+        sm: { label: 'เล็ก', preview: 'max-width:170px', doc: 'width:160px;max-width:100%' },
+        md: { label: 'กลาง', preview: 'max-width:290px', doc: 'width:260px;max-width:100%' },
+        lg: { label: 'ใหญ่', preview: 'max-width:100%', doc: 'width:100%;max-width:520px' }
+      };
+
+      let imageUploadCallback = null;
+
+      function isSafeImageSrc(src) {
+        if (!src || typeof src !== 'string') return false;
+        const s = src.trim();
+        return s.startsWith('data:image/') || s.startsWith('https://') || s.startsWith('http://');
+      }
+
+      function countManualImages(m) {
+        if (!m) return 0;
+        let total = Array.isArray(m.images) ? m.images.length : 0;
+        (m.steps || []).forEach(s => {
+          if (Array.isArray(s.images)) total += s.images.length;
+        });
+        return total;
+      }
+
+      function compressImageFile(file, opts) {
+        opts = opts || {};
+        const maxW = opts.maxWidth || 960;
+        const maxH = opts.maxHeight || 960;
+        const keepPng = Boolean(opts.keepPng);
+        const quality = opts.quality || 0.78;
+        return new Promise((resolve, reject) => {
+          if (!file || !file.type || !file.type.startsWith('image/')) {
+            reject(new Error('not-image'));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('read-failed'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('decode-failed'));
+            img.onload = () => {
+              let w = img.naturalWidth || img.width;
+              let h = img.naturalHeight || img.height;
+              const ratio = Math.min(1, maxW / w, maxH / h);
+              w = Math.max(1, Math.round(w * ratio));
+              h = Math.max(1, Math.round(h * ratio));
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              if (!keepPng) {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, w, h);
+              }
+              ctx.drawImage(img, 0, 0, w, h);
+              try {
+                const mime = (keepPng && (file.type === 'image/png' || file.type === 'image/webp')) ? 'image/png' : 'image/jpeg';
+                resolve(mime === 'image/png' ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', quality));
+              } catch (err) {
+                reject(err);
+              }
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function triggerImageUpload(cb) {
+        imageUploadCallback = cb;
+        const inp = document.getElementById('input-image-upload');
+        inp.value = '';
+        inp.click();
+      }
+
+      function addImagesFromFiles(files, targetList, onDone) {
+        const list = Array.from(files || []).filter(f => f && f.type && f.type.startsWith('image/'));
+        if (list.length === 0) {
+          showToast('กรุณาเลือกไฟล์รูปภาพ (JPG, PNG, WebP)', 'warning');
+          return;
+        }
+        Promise.all(list.map(f =>
+          compressImageFile(f, { maxWidth: 960, maxHeight: 960, quality: 0.78 })
+            .then(dataUrl => ({
+              id: uid('img'),
+              dataUrl: dataUrl,
+              caption: (f.name || '').replace(/\.[^.]+$/, '').slice(0, 80),
+              size: 'md'
+            }))
+        )).then(results => {
+          results.forEach(img => targetList.push(img));
+          saveData(true);
+          showToast('แทรกรูปภาพแล้ว ' + results.length + ' รูป', 'success');
+          if (typeof onDone === 'function') onDone();
+        }).catch(() => {
+          showToast('ไม่สามารถอ่านไฟล์รูปภาพบางไฟล์ได้', 'error');
+        });
+      }
+
+      function openLightbox(src, caption) {
+        if (!isSafeImageSrc(src)) return;
+        document.getElementById('lightbox-img').src = src;
+        document.getElementById('lightbox-img').alt = caption || 'ภาพประกอบ';
+        document.getElementById('lightbox-caption').textContent = caption || 'ภาพประกอบ';
+        document.getElementById('modal-lightbox').classList.remove('hidden');
+      }
+
+      function closeLightbox() {
+        document.getElementById('modal-lightbox').classList.add('hidden');
+        document.getElementById('lightbox-img').src = '';
+      }
+
+      function bindZoomImages(rootEl) {
+        if (!rootEl) return;
+        rootEl.querySelectorAll('[data-zoom-src]').forEach(el => {
+          el.onclick = e => {
+            e.stopPropagation();
+            openLightbox(el.dataset.zoomSrc, el.dataset.zoomCaption || '');
+          };
+          if (el.tagName === 'IMG') {
+            const showFallback = () => {
+              if (el.dataset.fallbackApplied) return;
+              el.dataset.fallbackApplied = '1';
+              el.style.display = 'none';
+              const msg = document.createElement('div');
+              msg.className = 'text-xs text-slate-500 text-center px-3 py-4 leading-snug';
+              msg.textContent = 'ไม่สามารถโหลดรูปภาพได้ (ตรวจสอบ URL หรือการอัปโหลดไฟล์โดยตรง)';
+              if (el.parentNode) el.parentNode.appendChild(msg);
+            };
+            el.addEventListener('error', showFallback);
+            if (el.complete && el.naturalWidth === 0) showFallback();
+          }
+        });
+      }
+
+      // View Switching
+      function switchView(viewName) {
+        state.view = viewName;
+        document.getElementById('view-library').classList.toggle('hidden', viewName !== 'library');
+        document.getElementById('view-editor').classList.toggle('hidden', viewName !== 'editor');
+        document.getElementById('view-preview').classList.toggle('hidden', viewName !== 'preview');
+        renderHeader();
+        if (viewName === 'library') renderLibrary();
+        if (viewName === 'editor') renderEditor();
+        if (viewName === 'preview') renderPreview();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderHeader() {
+        document.getElementById('header-org-subtitle').textContent =
+          (state.settings.deptName || 'ฝ่ายอาคารสถานที่') + ' · ' + (state.settings.standard || 'SOP');
+      }
+
+      // ==================== LIBRARY VIEW ====================
+      function populateCategoryFilter() {
+        const sel = document.getElementById('filter-category');
+        const current = state.filters.category;
+        sel.innerHTML = '<option value="all">ทุกหมวดหมู่งาน</option>' +
+          CATEGORIES.map(c => '<option value="' + c.id + '">' + esc(c.label) + '</option>').join('');
+        sel.value = current;
+      }
+
+      function renderLibrary() {
+        // Stats
+        const total = state.manuals.length;
+        const approved = state.manuals.filter(m => m.status === 'approved').length;
+        const pending = state.manuals.filter(m => m.status === 'review' || m.status === 'draft').length;
+        const catCount = new Set(state.manuals.map(m => m.category)).size;
+
+        document.getElementById('library-stats').innerHTML = [
+          { label: 'คู่มือทั้งหมด', val: total, sub: 'ฉบับในคลังเอกสาร', color: 'var(--primary)' },
+          { label: 'อนุมัติใช้งานแล้ว', val: approved, sub: 'พร้อมใช้งานหน้างาน', color: 'var(--success)' },
+          { label: 'รอตรวจสอบ / ร่าง', val: pending, sub: 'กำลังจัดทำและทบทวน', color: 'var(--warning)' },
+          { label: 'หมวดหมู่ที่ครอบคลุม', val: catCount + ' / ' + CATEGORIES.length, sub: 'กลุ่มงานอาคารสถานที่', color: 'var(--link)' }
+        ].map(s => `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4">
+            <div class="text-xs text-[var(--muted-foreground)]">${esc(s.label)}</div>
+            <div class="text-2xl font-bold tabular-nums mt-1" style="color:${s.color}">${esc(s.val)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${esc(s.sub)}</div>
+          </div>
+        `).join('');
+
+        // Filtering
+        const q = state.filters.search.trim().toLowerCase();
+        const filtered = state.manuals.filter(m => {
+          if (state.filters.category !== 'all' && m.category !== state.filters.category) return false;
+          if (state.filters.status !== 'all' && m.status !== state.filters.status) return false;
+          if (q) {
+            const hay = [
+              m.code, m.title, m.department, m.author, m.purpose,
+              getCategoryMeta(m.category).label,
+              ...(m.steps || []).map(s => s.title + ' ' + s.detail)
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('library-result-count').textContent =
+          'กำลังแสดง ' + filtered.length + ' จาก ' + total + ' รายการ';
+        const hasFilter = q || state.filters.category !== 'all' || state.filters.status !== 'all';
+        document.getElementById('btn-reset-filters').classList.toggle('hidden', !hasFilter);
+
+        const grid = document.getElementById('library-grid');
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full bg-[var(--card)] border border-dashed border-[var(--border)] rounded-xl p-10 text-center space-y-2">
+              <div class="text-base font-semibold text-[var(--foreground)]">ไม่พบคู่มือที่ตรงกับเงื่อนไข</div>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">ลองเปลี่ยนคำค้นหา ล้างตัวกรอง หรือกดปุ่ม "สร้างคู่มือใหม่" ด้านบน</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(m => {
+          const cat = getCategoryMeta(m.category);
+          const st = getStatusMeta(m.status);
+          const stepCount = (m.steps || []).length;
+          const checkCount = (m.checklist || []).length;
+          return `
+            <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3.5 hover:border-[var(--primary)] transition">
+              <div class="space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] tabular-nums">${esc(m.code)}</span>
+                    <span class="text-xs text-[var(--muted-foreground)] tabular-nums">Rev.${esc(m.revision || '00')}</span>
+                  </div>
+                  <span class="text-xs font-medium px-2 py-0.5 rounded-full shrink-0 ${st.cls}">${esc(st.label)}</span>
+                </div>
+
+                <div>
+                  <div class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] mb-1">
+                    <span class="w-2 h-2 rounded-full shrink-0" style="background:${cat.color}"></span>
+                    <span class="truncate">${esc(cat.label)}</span>
+                  </div>
+                  <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)] leading-snug line-clamp-2 cursor-pointer hover:text-[var(--link)]" data-action="edit" data-id="${esc(m.id)}">
+                    ${esc(m.title)}
+                  </h3>
+                </div>
+
+                <p class="text-xs text-[var(--muted-foreground)] line-clamp-2">
+                  ${esc(m.purpose || 'ยังไม่ได้ระบุวัตถุประสงค์')}
+                </p>
+
+                <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]">
+                  <span class="tabular-nums">${stepCount} ขั้นตอน</span>
+                  <span class="tabular-nums">${checkCount} รายการตรวจสอบ</span>
+                  ${countManualImages(m) > 0 ? `<span class="tabular-nums text-[var(--link)] font-medium">${countManualImages(m)} รูปภาพ</span>` : ''}
+                  <span class="tabular-nums">บังคับใช้: ${esc(formatThaiDate(m.effectiveDate))}</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+                <div class="flex items-center gap-1.5">
+                  <button data-action="edit" data-id="${esc(m.id)}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+                    แก้ไข
+                  </button>
+                  <button data-action="preview" data-id="${esc(m.id)}" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--card-border)] transition cursor-pointer">
+                    ดู / พิมพ์ A4
+                  </button>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button data-action="duplicate" data-id="${esc(m.id)}" class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition cursor-pointer" title="คัดลอกเป็นคู่มือใหม่" aria-label="คัดลอก">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  </button>
+                  <button data-action="delete" data-id="${esc(m.id)}" class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--error)] hover:bg-[var(--background)] transition cursor-pointer" title="ลบคู่มือ" aria-label="ลบ">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // ==================== EDITOR VIEW ====================
+      function renderEditorHeader() {
+        const m = getActiveManual();
+        if (!m) return;
+        const st = getStatusMeta(m.status);
+        document.getElementById('editor-doc-code').textContent = m.code || 'ยังไม่ระบุรหัส';
+        const stEl = document.getElementById('editor-doc-status');
+        stEl.textContent = st.label;
+        stEl.className = 'text-xs font-medium px-2 py-0.5 rounded-full ' + st.cls;
+        document.getElementById('editor-doc-rev').textContent = 'Rev.' + (m.revision || '00');
+        document.getElementById('editor-doc-title').textContent = m.title || '(ยังไม่ได้ตั้งชื่อคู่มือ)';
+      }
+
+      function renderEditor() {
+        const m = getActiveManual();
+        if (!m) { switchView('library'); return; }
+        renderEditorHeader();
+
+        // Tabs
+        document.getElementById('editor-tabs').innerHTML = EDITOR_TABS.map(t => {
+          const active = state.activeTab === t.id;
+          return `<button data-tab="${t.id}" class="whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer ${
+            active
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)]'
+          }">${esc(t.label)}</button>`;
+        }).join('');
+
+        const body = document.getElementById('editor-body');
+        if (state.activeTab === 'info') body.innerHTML = buildTabInfo(m);
+        else if (state.activeTab === 'safety') body.innerHTML = buildTabSafety(m);
+        else if (state.activeTab === 'steps') body.innerHTML = buildTabSteps(m);
+        else if (state.activeTab === 'checklist') body.innerHTML = buildTabChecklist(m);
+        else if (state.activeTab === 'kpi') body.innerHTML = buildTabKpi(m);
+        else if (state.activeTab === 'history') body.innerHTML = buildTabHistory(m);
+
+        bindEditorEvents();
+      }
+
+      function fieldInput(label, field, value, type, extraCls) {
+        return `
+          <div class="${extraCls || ''}">
+            <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">${esc(label)}</label>
+            <input data-bind="${field}" type="${type || 'text'}" value="${esc(value || '')}" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+          </div>
+        `;
+      }
+
+      function buildTabInfo(m) {
+        return `
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-sm font-bold text-[var(--foreground)] mb-3 pb-2 border-b border-[var(--card-border)]">ข้อมูลควบคุมเอกสาร (Document Control)</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <div class="sm:col-span-2 lg:col-span-3">
+                  ${fieldInput('ชื่อคู่มือการปฏิบัติงาน *', 'title', m.title)}
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">รหัสเอกสาร</label>
+                  <div class="flex gap-1.5">
+                    <input data-bind="code" type="text" value="${esc(m.code || '')}" class="w-full min-w-0 px-3 py-2 rounded-lg text-sm font-mono bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+                    <button type="button" id="btn-gen-code" class="px-2.5 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card-border)] cursor-pointer shrink-0" title="สร้างรหัสอัตโนมัติ">สร้าง</button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">หมวดหมู่งาน</label>
+                  <select data-bind="category" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                    ${CATEGORIES.map(c => `<option value="${c.id}" ${m.category === c.id ? 'selected' : ''}>${esc(c.label)}</option>`).join('')}
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">สถานะเอกสาร</label>
+                  <select data-bind="status" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                    ${Object.keys(STATUS_META).map(k => `<option value="${k}" ${m.status === k ? 'selected' : ''}>${esc(STATUS_META[k].label)}</option>`).join('')}
+                  </select>
+                </div>
+
+                ${fieldInput('ฉบับแก้ไข (Rev.)', 'revision', m.revision || '00')}
+                ${fieldInput('วันที่บังคับใช้', 'effectiveDate', m.effectiveDate, 'date')}
+                ${fieldInput('กำหนดทบทวนครั้งถัดไป', 'reviewDate', m.reviewDate, 'date')}
+                ${fieldInput('หน่วยงาน/แผนกที่รับผิดชอบ', 'department', m.department, 'text', 'sm:col-span-2 lg:col-span-3')}
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-bold text-[var(--foreground)] mb-3 pb-2 border-b border-[var(--card-border)]">ผู้จัดทำและสายการอนุมัติ</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                ${fieldInput('ผู้จัดทำ (Prepared By)', 'author', m.author)}
+                ${fieldInput('ผู้ตรวจสอบ (Reviewed By)', 'reviewer', m.reviewer)}
+                ${fieldInput('ผู้อนุมัติ (Approved By)', 'approver', m.approver)}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">วัตถุประสงค์ (Purpose)</label>
+                <textarea data-bind="purpose" rows="4" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" placeholder="อธิบายเป้าหมายและความสำคัญของคู่มือนี้...">${esc(m.purpose || '')}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">ขอบเขตการบังคับใช้ (Scope)</label>
+                <textarea data-bind="scope" rows="4" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" placeholder="ระบุอาคาร พื้นที่ อุปกรณ์ และผู้ที่ต้องปฏิบัติตาม...">${esc(m.scope || '')}</textarea>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-[var(--card-border)]">
+                <h3 class="text-sm font-bold text-[var(--foreground)]">คำนิยามและคำย่อ (Definitions)</h3>
+                <button type="button" id="btn-add-def" class="px-3 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card-border)] cursor-pointer">+ เพิ่มคำนิยาม</button>
+              </div>
+              <div class="space-y-2">
+                ${(m.definitions || []).length === 0
+                  ? '<p class="text-xs text-[var(--muted-foreground)]">ยังไม่มีคำนิยาม กด "+ เพิ่มคำนิยาม" หากมีคำศัพท์เฉพาะทาง</p>'
+                  : (m.definitions || []).map((d, idx) => `
+                    <div class="grid grid-cols-1 sm:grid-cols-[1fr_2fr_auto] gap-2 items-center bg-[var(--background)] p-2.5 rounded-lg border border-[var(--border)]">
+                      <input data-def-idx="${idx}" data-def-key="term" value="${esc(d.term)}" placeholder="คำศัพท์ / คำย่อ" class="px-2.5 py-1.5 rounded text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                      <input data-def-idx="${idx}" data-def-key="meaning" value="${esc(d.meaning)}" placeholder="ความหมาย" class="px-2.5 py-1.5 rounded text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                      <button type="button" data-del-def="${idx}" class="p-1.5 text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer justify-self-end" aria-label="ลบคำนิยาม">✕</button>
+                    </div>
+                  `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildTabSafety(m) {
+        const ppeSet = new Set(m.ppe || []);
+        const customPpe = (m.ppe || []).filter(p => !PPE_PRESETS.includes(p));
+        return `
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-sm font-bold text-[var(--foreground)] mb-1">อุปกรณ์ป้องกันอันตรายส่วนบุคคล (PPE)</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mb-3">คลิกเลือกอุปกรณ์บังคับที่ผู้ปฏิบัติงานต้องสวมใส่</p>
+              <div class="flex flex-wrap gap-2">
+                ${PPE_PRESETS.map(p => {
+                  const selected = ppeSet.has(p);
+                  return `<button type="button" data-toggle-ppe="${esc(p)}" class="px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer border ${
+                    selected
+                      ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+                      : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'
+                  }">${selected ? '✓ ' : '+ '}${esc(p)}</button>`;
+                }).join('')}
+                ${customPpe.map(p => `
+                  <button type="button" data-toggle-ppe="${esc(p)}" class="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer border bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]">✓ ${esc(p)}</button>
+                `).join('')}
+              </div>
+              <div class="flex gap-2 mt-3 max-w-md">
+                <input id="input-custom-ppe" type="text" placeholder="เพิ่ม PPE อื่นๆ เช่น รองเท้าบูทยาง..." class="flex-1 px-3 py-1.5 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+                <button type="button" id="btn-add-custom-ppe" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card-border)] cursor-pointer">เพิ่ม</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-[var(--card-border)]">
+                <h3 class="text-sm font-bold text-[var(--foreground)]">เครื่องมือ อุปกรณ์ และวัสดุที่ต้องใช้</h3>
+                <button type="button" id="btn-add-tool" class="px-3 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card-border)] cursor-pointer">+ เพิ่มเครื่องมือ</button>
+              </div>
+              <div class="space-y-2">
+                ${(m.tools || []).length === 0
+                  ? '<p class="text-xs text-[var(--muted-foreground)]">ยังไม่มีรายการเครื่องมือ</p>'
+                  : (m.tools || []).map((t, idx) => `
+                    <div class="flex gap-2 items-center">
+                      <span class="text-xs text-[var(--muted-foreground)] w-6 text-right tabular-nums">${idx + 1}.</span>
+                      <input data-tool-idx="${idx}" value="${esc(t)}" placeholder="ระบุเครื่องมือ / อุปกรณ์ / วัสดุ" class="flex-1 px-3 py-1.5 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+                      <button type="button" data-del-tool="${idx}" class="p-1.5 text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer">✕</button>
+                    </div>
+                  `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-[var(--card-border)]">
+                <h3 class="text-sm font-bold text-[var(--foreground)]">ข้อควรระวังด้านความปลอดภัย / ความเสี่ยงสำคัญ</h3>
+                <button type="button" id="btn-add-warning" class="px-3 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card-border)] cursor-pointer">+ เพิ่มคำเตือน</button>
+              </div>
+              <div class="space-y-2.5">
+                ${(m.warnings || []).length === 0
+                  ? '<p class="text-xs text-[var(--muted-foreground)]">ยังไม่มีคำเตือนความปลอดภัย</p>'
+                  : (m.warnings || []).map((w, idx) => `
+                    <div class="p-3 rounded-lg flex flex-col sm:flex-row gap-2 sm:items-start ${w.level === 'danger' ? 'callout-danger' : w.level === 'warning' ? 'callout-warning' : 'callout-info'}">
+                      <select data-warn-idx="${idx}" data-warn-key="level" class="sm:w-36 px-2.5 py-1.5 rounded text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+                        <option value="danger" ${w.level === 'danger' ? 'selected' : ''}>อันตรายสูง</option>
+                        <option value="warning" ${w.level === 'warning' ? 'selected' : ''}>ข้อควรระวัง</option>
+                        <option value="info" ${w.level === 'info' ? 'selected' : ''}>ข้อแนะนำ</option>
+                      </select>
+                      <textarea data-warn-idx="${idx}" data-warn-key="text" rows="2" class="flex-1 px-2.5 py-1.5 rounded text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" placeholder="รายละเอียดความเสี่ยงและวิธีป้องกัน...">${esc(w.text)}</textarea>
+                      <button type="button" data-del-warn="${idx}" class="p-1.5 text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer self-end sm:self-start">✕</button>
+                    </div>
+                  `).join('')}
+              </div>
+            </div>
+
+            <!-- General Diagrams / Reference Images Gallery -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-[var(--card-border)]">
+                <div>
+                  <h3 class="text-sm font-bold text-[var(--foreground)]">รูปภาพ / แผนผังประกอบทั่วไป</h3>
+                  <p class="text-xs text-[var(--muted-foreground)]">เช่น แผนผังตำแหน่งอุปกรณ์ ภาพรวมหน้างาน หรือป้ายสัญลักษณ์ (ระบบย่อขนาดให้อัตโนมัติ)</p>
+                </div>
+                <button type="button" id="btn-add-gallery-img" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer inline-flex items-center gap-1.5">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                  <span>+ แทรกรูปภาพ</span>
+                </button>
+              </div>
+
+              <div id="gallery-dropzone" class="rounded-xl border border-dashed border-[var(--border)] bg-[var(--background)] p-3 space-y-3 transition">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 text-xs text-[var(--muted-foreground)]">
+                  <span class="flex-1">ลากไฟล์รูปภาพมาวางในกรอบนี้ หรือกด "+ แทรกรูปภาพ" (รองรับหลายไฟล์พร้อมกัน)</span>
+                  <div class="flex gap-1.5 w-full sm:w-auto">
+                    <input id="input-gallery-url" type="url" placeholder="หรือวางลิงก์รูปภาพ https://..." class="flex-1 sm:w-56 px-2.5 py-1.5 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                    <button type="button" id="btn-add-gallery-url" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--card-border)] cursor-pointer shrink-0">แทรก URL</button>
+                  </div>
+                </div>
+
+                ${(m.images || []).length === 0
+                  ? '<p class="text-xs text-[var(--muted-foreground)] text-center py-3">ยังไม่มีรูปภาพหรือแผนผังประกอบ</p>'
+                  : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                      ${(m.images || []).map((img, idx) => `
+                        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 space-y-2">
+                          <div class="relative bg-white border border-[var(--card-border)] rounded-lg overflow-hidden aspect-[4/3] flex items-center justify-center">
+                            <img src="${esc(img.dataUrl)}" alt="${esc(img.caption || 'ภาพประกอบ')}" data-zoom-src="${esc(img.dataUrl)}" data-zoom-caption="${esc(img.caption || 'ภาพประกอบ ' + (idx + 1))}" class="w-full h-full object-contain cursor-zoom-in" />
+                            <span class="absolute top-1.5 left-1.5 text-xs font-semibold px-1.5 py-0.5 rounded bg-black/65 text-white tabular-nums">ภาพที่ ${idx + 1}</span>
+                          </div>
+                          <input data-gal-idx="${idx}" data-gal-key="caption" value="${esc(img.caption || '')}" placeholder="คำบรรยายใต้ภาพ..." class="w-full px-2.5 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+                          <div class="flex items-center justify-between gap-2">
+                            <select data-gal-idx="${idx}" data-gal-key="size" class="px-2 py-1 rounded text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                              ${Object.keys(IMAGE_SIZES).map(k => `<option value="${k}" ${(img.size || 'md') === k ? 'selected' : ''}>ขนาดพิมพ์: ${IMAGE_SIZES[k].label}</option>`).join('')}
+                            </select>
+                            <div class="flex items-center gap-1">
+                              <button type="button" data-move-gal="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} class="px-1.5 py-1 rounded border border-[var(--border)] text-xs disabled:opacity-30 cursor-pointer" title="เลื่อนซ้าย">←</button>
+                              <button type="button" data-move-gal="${idx}" data-dir="1" ${idx === (m.images || []).length - 1 ? 'disabled' : ''} class="px-1.5 py-1 rounded border border-[var(--border)] text-xs disabled:opacity-30 cursor-pointer" title="เลื่อนขวา">→</button>
+                              <button type="button" data-del-gal="${idx}" class="px-2 py-1 rounded border border-[var(--border)] text-xs text-[var(--error)] hover:bg-[var(--background)] cursor-pointer" title="ลบรูปภาพ">ลบ</button>
+                            </div>
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>`
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildTabSteps(m) {
+        const steps = m.steps || [];
+        return `
+          <div class="space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+              <div>
+                <h3 class="text-sm font-bold text-[var(--foreground)]">ขั้นตอนการปฏิบัติงาน (Step-by-Step Procedure)</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">สามารถสลับลำดับขึ้น-ลง แทรกรูปภาพประกอบแต่ละขั้นตอนได้ ผังกระบวนการด้านล่างจะอัปเดตอัตโนมัติ</p>
+              </div>
+              <button type="button" id="btn-add-step" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">+ เพิ่มขั้นตอน</button>
+            </div>
+
+            <div class="space-y-3">
+              ${steps.length === 0
+                ? '<div class="text-center py-6 text-sm text-[var(--muted-foreground)] border border-dashed border-[var(--border)] rounded-xl">ยังไม่มีขั้นตอน กด "+ เพิ่มขั้นตอน" เพื่อเริ่มต้น</div>'
+                : steps.map((s, idx) => `
+                  <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex items-center gap-2 min-w-0 flex-1">
+                        <span class="w-7 h-7 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">${idx + 1}</span>
+                        <input data-step-idx="${idx}" data-step-key="title" value="${esc(s.title)}" placeholder="ชื่อขั้นตอน" class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg text-sm font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                      </div>
+                      <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" data-move-step="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-xs hover:bg-[var(--card-border)] disabled:opacity-35 cursor-pointer" title="เลื่อนขึ้น">↑</button>
+                        <button type="button" data-move-step="${idx}" data-dir="1" ${idx === steps.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-xs hover:bg-[var(--card-border)] disabled:opacity-35 cursor-pointer" title="เลื่อนลง">↓</button>
+                        <button type="button" data-dup-step="${idx}" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-xs hover:bg-[var(--card-border)] cursor-pointer" title="คัดลอกขั้นตอน">คัดลอก</button>
+                        <button type="button" data-del-step="${idx}" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-xs text-[var(--error)] hover:bg-[var(--card-border)] cursor-pointer" title="ลบขั้นตอน">ลบ</button>
+                      </div>
+                    </div>
+
+                    <textarea data-step-idx="${idx}" data-step-key="detail" rows="2" placeholder="อธิบายวิธีปฏิบัติงานอย่างละเอียด..." class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">${esc(s.detail)}</textarea>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                      <div>
+                        <label class="block text-xs text-[var(--muted-foreground)] mb-1">ประเภทขั้นตอน</label>
+                        <select data-step-idx="${idx}" data-step-key="type" class="w-full px-2.5 py-1.5 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+                          ${Object.keys(STEP_TYPES).map(k => `<option value="${k}" ${s.type === k ? 'selected' : ''}>${esc(STEP_TYPES[k].label)}</option>`).join('')}
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block text-xs text-[var(--muted-foreground)] mb-1">ผู้รับผิดชอบ</label>
+                        <input data-step-idx="${idx}" data-step-key="role" value="${esc(s.role)}" placeholder="เช่น ช่างไฟฟ้า" class="w-full px-2.5 py-1.5 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                      </div>
+                      <div>
+                        <label class="block text-xs text-[var(--muted-foreground)] mb-1">ระยะเวลาโดยประมาณ</label>
+                        <input data-step-idx="${idx}" data-step-key="duration" value="${esc(s.duration)}" placeholder="เช่น 15 นาที" class="w-full px-2.5 py-1.5 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                      </div>
+                      <div>
+                        <label class="block text-xs text-[var(--muted-foreground)] mb-1">หลักฐาน / แบบฟอร์ม</label>
+                        <input data-step-idx="${idx}" data-step-key="record" value="${esc(s.record)}" placeholder="เช่น ใบตรวจเช็ก PM" class="w-full px-2.5 py-1.5 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                      </div>
+                    </div>
+
+                    <input data-step-idx="${idx}" data-step-key="note" value="${esc(s.note)}" placeholder="หมายเหตุ / เคล็ดลับหน้างาน / เกณฑ์สำคัญ (ถ้ามี)" class="w-full px-2.5 py-1.5 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]" />
+
+                    <!-- Step Images Area -->
+                    <div data-step-drop="${idx}" class="pt-2 border-t border-dashed border-[var(--border)] space-y-2.5 transition rounded-lg">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-medium text-[var(--muted-foreground)]">
+                          รูปภาพประกอบขั้นตอนนี้ (${(s.images || []).length} รูป) · ลากไฟล์มาวางได้
+                        </span>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <button type="button" data-add-step-img="${idx}" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer inline-flex items-center gap-1">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                            <span>+ แทรกรูปภาพ</span>
+                          </button>
+                          <button type="button" data-toggle-step-url="${idx}" class="px-2 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+                            URL
+                          </button>
+                        </div>
+                      </div>
+
+                      <div id="step-url-box-${idx}" class="hidden flex gap-1.5">
+                        <input id="step-url-input-${idx}" type="url" placeholder="วางลิงก์รูปภาพ https://..." class="flex-1 px-2.5 py-1.5 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                        <button type="button" data-add-step-url="${idx}" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shrink-0">แทรก</button>
+                      </div>
+
+                      ${(s.images || []).length > 0 ? `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                          ${(s.images || []).map((img, iIdx) => `
+                            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2 space-y-1.5">
+                              <div class="bg-white border border-[var(--card-border)] rounded overflow-hidden aspect-[4/3] flex items-center justify-center">
+                                <img src="${esc(img.dataUrl)}" alt="${esc(img.caption || 'ภาพขั้นตอนที่ ' + (idx + 1))}" data-zoom-src="${esc(img.dataUrl)}" data-zoom-caption="ขั้นตอนที่ ${idx + 1}${img.caption ? ' — ' + esc(img.caption) : ''}" class="w-full h-full object-contain cursor-zoom-in" />
+                              </div>
+                              <input data-simg-step="${idx}" data-simg-idx="${iIdx}" data-simg-key="caption" value="${esc(img.caption || '')}" placeholder="คำบรรยายภาพ..." class="w-full px-2 py-1 rounded text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+                              <div class="flex items-center justify-between gap-1.5">
+                                <select data-simg-step="${idx}" data-simg-idx="${iIdx}" data-simg-key="size" class="px-1.5 py-0.5 rounded text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                                  ${Object.keys(IMAGE_SIZES).map(k => `<option value="${k}" ${(img.size || 'md') === k ? 'selected' : ''}>${IMAGE_SIZES[k].label}</option>`).join('')}
+                                </select>
+                                <button type="button" data-del-simg="${idx}:${iIdx}" class="px-2 py-0.5 rounded border border-[var(--border)] text-xs text-[var(--error)] hover:bg-[var(--background)] cursor-pointer">ลบ</button>
+                              </div>
+                            </div>
+                          `).join('')}
+                        </div>
+                      ` : ''}
+                    </div>
+                  </div>
+                `).join('')}
+            </div>
+
+            <!-- Live SVG Flowchart Preview -->
+            <div class="pt-4 border-t border-[var(--card-border)]">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h4 class="text-sm font-bold text-[var(--foreground)]">ผังกระบวนการทำงานอัตโนมัติ (Live Flowchart)</h4>
+                <div class="flex flex-wrap gap-3 text-xs text-[var(--muted-foreground)]">
+                  <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm inline-block border" style="background:#e8f0fe;border-color:#1e40af"></span>ปกติ</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm inline-block border" style="background:#e0f2fe;border-color:#0369a1"></span>ตรวจสอบ</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm inline-block border rotate-45 scale-75" style="background:#fef9c3;border-color:#a16207"></span>ตัดสินใจ</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm inline-block border" style="background:#fee2e2;border-color:#b91c1c"></span>ความปลอดภัย</span>
+                </div>
+              </div>
+              <div id="live-flowchart-wrap" class="bg-white border border-[var(--border)] rounded-xl p-3 overflow-x-auto text-center">
+                ${renderFlowchartSVG(steps)}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildTabChecklist(m) {
+        const items = m.checklist || [];
+        return `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+              <div>
+                <h3 class="text-sm font-bold text-[var(--foreground)]">แบบฟอร์มตรวจสอบ / Checklist หน้างาน</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">รายการนี้จะแสดงเป็นตารางติ๊ก "ผ่าน / ไม่ผ่าน / N/A" ในหน้าตัวอย่างและพิมพ์ A4</p>
+              </div>
+              <button type="button" id="btn-add-check" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">+ เพิ่มรายการตรวจ</button>
+            </div>
+
+            ${items.length === 0
+              ? '<div class="text-center py-6 text-sm text-[var(--muted-foreground)] border border-dashed border-[var(--border)] rounded-xl">ยังไม่มีรายการตรวจสอบ</div>'
+              : `<div class="space-y-2.5">
+                  ${items.map((c, idx) => `
+                    <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 grid grid-cols-1 md:grid-cols-[auto_1.5fr_1.2fr_0.7fr_auto] gap-2.5 items-center">
+                      <span class="text-xs font-bold text-[var(--muted-foreground)] tabular-nums">${idx + 1}.</span>
+                      <input data-chk-idx="${idx}" data-chk-key="item" value="${esc(c.item)}" placeholder="รายการตรวจสอบ" class="px-2.5 py-1.5 rounded-lg text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                      <input data-chk-idx="${idx}" data-chk-key="criteria" value="${esc(c.criteria)}" placeholder="เกณฑ์มาตรฐานที่ยอมรับได้" class="px-2.5 py-1.5 rounded-lg text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                      <input data-chk-idx="${idx}" data-chk-key="frequency" value="${esc(c.frequency)}" placeholder="ความถี่" class="px-2.5 py-1.5 rounded-lg text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                      <button type="button" data-del-chk="${idx}" class="p-1.5 text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer justify-self-end">ลบ</button>
+                    </div>
+                  `).join('')}
+                </div>`
+            }
+          </div>
+        `;
+      }
+
+      function buildTabKpi(m) {
+        return `
+          <div class="space-y-6">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-[var(--card-border)]">
+                <h3 class="text-sm font-bold text-[var(--foreground)]">ตัวชี้วัดผลการดำเนินงาน (KPIs)</h3>
+                <button type="button" id="btn-add-kpi" class="px-3 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card-border)] cursor-pointer">+ เพิ่ม KPI</button>
+              </div>
+              <div class="space-y-2.5">
+                ${(m.kpis || []).length === 0
+                  ? '<p class="text-xs text-[var(--muted-foreground)]">ยังไม่มีตัวชี้วัด KPI</p>'
+                  : (m.kpis || []).map((k, idx) => `
+                    <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 grid grid-cols-1 md:grid-cols-[1.4fr_0.9fr_1.3fr_auto] gap-2.5 items-center">
+                      <input data-kpi-idx="${idx}" data-kpi-key="name" value="${esc(k.name)}" placeholder="ชื่อตัวชี้วัด (KPI)" class="px-2.5 py-1.5 rounded-lg text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                      <input data-kpi-idx="${idx}" data-kpi-key="target" value="${esc(k.target)}" placeholder="เป้าหมาย เช่น ≥ 95%" class="px-2.5 py-1.5 rounded-lg text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                      <input data-kpi-idx="${idx}" data-kpi-key="method" value="${esc(k.method)}" placeholder="วิธีการวัดผล / แหล่งข้อมูล" class="px-2.5 py-1.5 rounded-lg text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                      <button type="button" data-del-kpi="${idx}" class="p-1.5 text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer justify-self-end">ลบ</button>
+                    </div>
+                  `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-[var(--card-border)]">
+                <h3 class="text-sm font-bold text-[var(--foreground)]">เอกสารอ้างอิง กฎหมาย และแบบฟอร์มที่เกี่ยวข้อง</h3>
+                <button type="button" id="btn-add-ref" class="px-3 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card-border)] cursor-pointer">+ เพิ่มเอกสารอ้างอิง</button>
+              </div>
+              <div class="space-y-2">
+                ${(m.references || []).length === 0
+                  ? '<p class="text-xs text-[var(--muted-foreground)]">ยังไม่มีเอกสารอ้างอิง</p>'
+                  : (m.references || []).map((r, idx) => `
+                    <div class="flex gap-2 items-center">
+                      <span class="text-xs text-[var(--muted-foreground)] w-6 text-right tabular-nums">${idx + 1}.</span>
+                      <input data-ref-idx="${idx}" value="${esc(r)}" placeholder="ระบุชื่อกฎหมาย มาตรฐาน วสท. หรือรหัสแบบฟอร์ม" class="flex-1 px-3 py-1.5 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+                      <button type="button" data-del-ref="${idx}" class="p-1.5 text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer">✕</button>
+                    </div>
+                  `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildTabHistory(m) {
+        return `
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+              <div>
+                <h3 class="text-sm font-bold text-[var(--foreground)]">ประวัติการแก้ไขเอกสาร (Revision History)</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">ฉบับปัจจุบัน: <strong class="tabular-nums text-[var(--foreground)]">Rev.${esc(m.revision || '00')}</strong></p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-bump-rev" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">+ ออกฉบับแก้ไขใหม่ (Bump Rev)</button>
+                <button type="button" id="btn-add-hist" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card-border)] cursor-pointer">+ เพิ่มแถวประวัติ</button>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              ${(m.history || []).length === 0
+                ? '<p class="text-xs text-[var(--muted-foreground)]">ยังไม่มีประวัติการแก้ไข</p>'
+                : (m.history || []).map((h, idx) => `
+                  <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 grid grid-cols-1 md:grid-cols-[80px_150px_1.6fr_1fr_auto] gap-2.5 items-center">
+                    <input data-hist-idx="${idx}" data-hist-key="rev" value="${esc(h.rev)}" placeholder="00" class="px-2.5 py-1.5 rounded-lg text-sm font-mono tabular-nums bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                    <input data-hist-idx="${idx}" data-hist-key="date" type="date" value="${esc(h.date)}" class="px-2.5 py-1.5 rounded-lg text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                    <input data-hist-idx="${idx}" data-hist-key="note" value="${esc(h.note)}" placeholder="รายละเอียดการแก้ไข" class="px-2.5 py-1.5 rounded-lg text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                    <input data-hist-idx="${idx}" data-hist-key="author" value="${esc(h.author)}" placeholder="ผู้แก้ไข" class="px-2.5 py-1.5 rounded-lg text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                    <button type="button" data-del-hist="${idx}" class="p-1.5 text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer justify-self-end">ลบ</button>
+                  </div>
+                `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function bindEditorEvents() {
+        const m = getActiveManual();
+        if (!m) return;
+
+        // Tab switching
+        document.querySelectorAll('#editor-tabs [data-tab]').forEach(btn => {
+          btn.onclick = () => {
+            state.activeTab = btn.dataset.tab;
+            renderEditor();
+          };
+        });
+
+        // Generic field bindings
+        document.querySelectorAll('[data-bind]').forEach(el => {
+          const eventName = el.tagName === 'SELECT' ? 'change' : 'input';
+          el.addEventListener(eventName, () => {
+            m[el.dataset.bind] = el.value;
+            m.updatedAt = todayISO();
+            saveData(true);
+            renderEditorHeader();
+          });
+        });
+
+        // Generate code button
+        const genCodeBtn = document.getElementById('btn-gen-code');
+        if (genCodeBtn) {
+          genCodeBtn.onclick = () => {
+            m.code = generateDocCode(m.category);
+            saveData(true);
+            renderEditor();
+            showToast('สร้างรหัสเอกสาร ' + m.code + ' แล้ว', 'success');
+          };
+        }
+
+        // Definitions
+        const addDef = document.getElementById('btn-add-def');
+        if (addDef) addDef.onclick = () => {
+          m.definitions = m.definitions || [];
+          m.definitions.push({ term: '', meaning: '' });
+          saveData(true); renderEditor();
+        };
+        document.querySelectorAll('[data-def-idx]').forEach(el => {
+          el.addEventListener('input', () => {
+            m.definitions[el.dataset.defIdx][el.dataset.defKey] = el.value;
+            saveData(true);
+          });
+        });
+        document.querySelectorAll('[data-del-def]').forEach(el => {
+          el.onclick = () => {
+            m.definitions.splice(parseInt(el.dataset.delDef, 10), 1);
+            saveData(true); renderEditor();
+          };
+        });
+
+        // PPE
+        document.querySelectorAll('[data-toggle-ppe]').forEach(el => {
+          el.onclick = () => {
+            m.ppe = m.ppe || [];
+            const val = el.dataset.togglePpe;
+            const i = m.ppe.indexOf(val);
+            if (i >= 0) m.ppe.splice(i, 1); else m.ppe.push(val);
+            saveData(true); renderEditor();
+          };
+        });
+        const addCustomPpe = document.getElementById('btn-add-custom-ppe');
+        if (addCustomPpe) addCustomPpe.onclick = () => {
+          const inp = document.getElementById('input-custom-ppe');
+          const v = inp.value.trim();
+          if (!v) return;
+          m.ppe = m.ppe || [];
+          if (!m.ppe.includes(v)) m.ppe.push(v);
+          saveData(true); renderEditor();
+        };
+
+        // Tools
+        const addTool = document.getElementById('btn-add-tool');
+        if (addTool) addTool.onclick = () => {
+          m.tools = m.tools || []; m.tools.push('');
+          saveData(true); renderEditor();
+        };
+        document.querySelectorAll('[data-tool-idx]').forEach(el => {
+          el.addEventListener('input', () => {
+            m.tools[el.dataset.toolIdx] = el.value; saveData(true);
+          });
+        });
+        document.querySelectorAll('[data-del-tool]').forEach(el => {
+          el.onclick = () => {
+            m.tools.splice(parseInt(el.dataset.delTool, 10), 1);
+            saveData(true); renderEditor();
+          };
+        });
+
+        // Warnings
+        const addWarn = document.getElementById('btn-add-warning');
+        if (addWarn) addWarn.onclick = () => {
+          m.warnings = m.warnings || []; m.warnings.push({ level: 'warning', text: '' });
+          saveData(true); renderEditor();
+        };
+        document.querySelectorAll('[data-warn-idx]').forEach(el => {
+          const ev = el.tagName === 'SELECT' ? 'change' : 'input';
+          el.addEventListener(ev, () => {
+            m.warnings[el.dataset.warnIdx][el.dataset.warnKey] = el.value;
+            saveData(true);
+            if (el.tagName === 'SELECT') renderEditor();
+          });
+        });
+        document.querySelectorAll('[data-del-warn]').forEach(el => {
+          el.onclick = () => {
+            m.warnings.splice(parseInt(el.dataset.delWarn, 10), 1);
+            saveData(true); renderEditor();
+          };
+        });
+
+        // Gallery Images (Tab 2)
+        const addGalImg = document.getElementById('btn-add-gallery-img');
+        if (addGalImg) addGalImg.onclick = () => {
+          m.images = m.images || [];
+          triggerImageUpload(files => addImagesFromFiles(files, m.images, renderEditor));
+        };
+        const addGalUrl = document.getElementById('btn-add-gallery-url');
+        if (addGalUrl) addGalUrl.onclick = () => {
+          const inp = document.getElementById('input-gallery-url');
+          const url = (inp.value || '').trim();
+          if (!isSafeImageSrc(url)) {
+            showToast('กรุณาระบุ URL รูปภาพที่ขึ้นต้นด้วย https:// หรือ http://', 'warning');
+            return;
+          }
+          m.images = m.images || [];
+          m.images.push({ id: uid('img'), dataUrl: url, caption: '', size: 'md' });
+          saveData(true); renderEditor();
+          showToast('แทรกรูปภาพจาก URL แล้ว', 'success');
+        };
+        const galDrop = document.getElementById('gallery-dropzone');
+        if (galDrop) {
+          ['dragenter', 'dragover'].forEach(ev => galDrop.addEventListener(ev, e => {
+            e.preventDefault(); galDrop.style.borderColor = 'var(--primary)';
+          }));
+          ['dragleave', 'drop'].forEach(ev => galDrop.addEventListener(ev, e => {
+            e.preventDefault(); galDrop.style.borderColor = '';
+          }));
+          galDrop.addEventListener('drop', e => {
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+              m.images = m.images || [];
+              addImagesFromFiles(e.dataTransfer.files, m.images, renderEditor);
+            }
+          });
+        }
+        document.querySelectorAll('[data-gal-idx]').forEach(el => {
+          const ev = el.tagName === 'SELECT' ? 'change' : 'input';
+          el.addEventListener(ev, () => {
+            m.images[el.dataset.galIdx][el.dataset.galKey] = el.value;
+            saveData(true);
+          });
+        });
+        document.querySelectorAll('[data-move-gal]').forEach(el => {
+          el.onclick = () => {
+            const idx = parseInt(el.dataset.moveGal, 10);
+            const target = idx + parseInt(el.dataset.dir, 10);
+            if (target < 0 || target >= (m.images || []).length) return;
+            const tmp = m.images[idx]; m.images[idx] = m.images[target]; m.images[target] = tmp;
+            saveData(true); renderEditor();
+          };
+        });
+        document.querySelectorAll('[data-del-gal]').forEach(el => {
+          el.onclick = () => {
+            m.images.splice(parseInt(el.dataset.delGal, 10), 1);
+            saveData(true); renderEditor();
+          };
+        });
+
+        // Steps
+        const addStep = document.getElementById('btn-add-step');
+        if (addStep) addStep.onclick = () => {
+          m.steps = m.steps || [];
+          m.steps.push({ id: uid('st'), title: 'ขั้นตอนที่ ' + (m.steps.length + 1), detail: '', role: '', duration: '', type: 'normal', record: '', note: '', images: [] });
+          saveData(true); renderEditor();
+        };
+        document.querySelectorAll('[data-step-idx]').forEach(el => {
+          const ev = el.tagName === 'SELECT' ? 'change' : 'input';
+          el.addEventListener(ev, () => {
+            m.steps[el.dataset.stepIdx][el.dataset.stepKey] = el.value;
+            saveData(true);
+            const fw = document.getElementById('live-flowchart-wrap');
+            if (fw) fw.innerHTML = renderFlowchartSVG(m.steps);
+          });
+        });
+        document.querySelectorAll('[data-move-step]').forEach(el => {
+          el.onclick = () => {
+            const idx = parseInt(el.dataset.moveStep, 10);
+            const dir = parseInt(el.dataset.dir, 10);
+            const target = idx + dir;
+            if (target < 0 || target >= m.steps.length) return;
+            const tmp = m.steps[idx]; m.steps[idx] = m.steps[target]; m.steps[target] = tmp;
+            saveData(true); renderEditor();
+          };
+        });
+        document.querySelectorAll('[data-dup-step]').forEach(el => {
+          el.onclick = () => {
+            const idx = parseInt(el.dataset.dupStep, 10);
+            const copy = JSON.parse(JSON.stringify(m.steps[idx]));
+            copy.id = uid('st');
+            copy.title = (copy.title || '') + ' (สำเนา)';
+            m.steps.splice(idx + 1, 0, copy);
+            saveData(true); renderEditor();
+          };
+        });
+        document.querySelectorAll('[data-del-step]').forEach(el => {
+          el.onclick = () => {
+            m.steps.splice(parseInt(el.dataset.delStep, 10), 1);
+            saveData(true); renderEditor();
+          };
+        });
+
+        // Step Images
+        document.querySelectorAll('[data-add-step-img]').forEach(btn => {
+          btn.onclick = () => {
+            const idx = parseInt(btn.dataset.addStepImg, 10);
+            m.steps[idx].images = m.steps[idx].images || [];
+            triggerImageUpload(files => addImagesFromFiles(files, m.steps[idx].images, renderEditor));
+          };
+        });
+        document.querySelectorAll('[data-toggle-step-url]').forEach(btn => {
+          btn.onclick = () => {
+            const box = document.getElementById('step-url-box-' + btn.dataset.toggleStepUrl);
+            if (box) box.classList.toggle('hidden');
+          };
+        });
+        document.querySelectorAll('[data-add-step-url]').forEach(btn => {
+          btn.onclick = () => {
+            const idx = parseInt(btn.dataset.addStepUrl, 10);
+            const inp = document.getElementById('step-url-input-' + idx);
+            const url = (inp.value || '').trim();
+            if (!isSafeImageSrc(url)) {
+              showToast('กรุณาระบุ URL รูปภาพที่ขึ้นต้นด้วย https:// หรือ http://', 'warning');
+              return;
+            }
+            m.steps[idx].images = m.steps[idx].images || [];
+            m.steps[idx].images.push({ id: uid('img'), dataUrl: url, caption: '', size: 'md' });
+            saveData(true); renderEditor();
+            showToast('แทรกรูปภาพในขั้นตอนที่ ' + (idx + 1) + ' แล้ว', 'success');
+          };
+        });
+        document.querySelectorAll('[data-step-drop]').forEach(zone => {
+          const idx = parseInt(zone.dataset.stepDrop, 10);
+          ['dragenter', 'dragover'].forEach(ev => zone.addEventListener(ev, e => {
+            e.preventDefault(); zone.style.borderColor = 'var(--primary)';
+          }));
+          ['dragleave', 'drop'].forEach(ev => zone.addEventListener(ev, e => {
+            e.preventDefault(); zone.style.borderColor = '';
+          }));
+          zone.addEventListener('drop', e => {
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+              m.steps[idx].images = m.steps[idx].images || [];
+              addImagesFromFiles(e.dataTransfer.files, m.steps[idx].images, renderEditor);
+            }
+          });
+        });
+        document.querySelectorAll('[data-simg-step]').forEach(el => {
+          const ev = el.tagName === 'SELECT' ? 'change' : 'input';
+          el.addEventListener(ev, () => {
+            const sIdx = parseInt(el.dataset.simgStep, 10);
+            const iIdx = parseInt(el.dataset.simgIdx, 10);
+            m.steps[sIdx].images[iIdx][el.dataset.simgKey] = el.value;
+            saveData(true);
+          });
+        });
+        document.querySelectorAll('[data-del-simg]').forEach(btn => {
+          btn.onclick = () => {
+            const parts = btn.dataset.delSimg.split(':');
+            const sIdx = parseInt(parts[0], 10);
+            const iIdx = parseInt(parts[1], 10);
+            m.steps[sIdx].images.splice(iIdx, 1);
+            saveData(true); renderEditor();
+          };
+        });
+
+        // Lightbox zoom inside editor
+        bindZoomImages(document.getElementById('editor-body'));
+
+        // Checklist
+        const addChk = document.getElementById('btn-add-check');
+        if (addChk) addChk.onclick = () => {
+          m.checklist = m.checklist || [];
+          m.checklist.push({ id: uid('chk'), item: '', criteria: '', frequency: 'รายเดือน', note: '' });
+          saveData(true); renderEditor();
+        };
+        document.querySelectorAll('[data-chk-idx]').forEach(el => {
+          el.addEventListener('input', () => {
+            m.checklist[el.dataset.chkIdx][el.dataset.chkKey] = el.value;
+            saveData(true);
+          });
+        });
+        document.querySelectorAll('[data-del-chk]').forEach(el => {
+          el.onclick = () => {
+            m.checklist.splice(parseInt(el.dataset.delChk, 10), 1);
+            saveData(true); renderEditor();
+          };
+        });
+
+        // KPIs
+        const addKpi = document.getElementById('btn-add-kpi');
+        if (addKpi) addKpi.onclick = () => {
+          m.kpis = m.kpis || [];
+          m.kpis.push({ name: '', target: '', method: '' });
+          saveData(true); renderEditor();
+        };
+        document.querySelectorAll('[data-kpi-idx]').forEach(el => {
+          el.addEventListener('input', () => {
+            m.kpis[el.dataset.kpiIdx][el.dataset.kpiKey] = el.value;
+            saveData(true);
+          });
+        });
+        document.querySelectorAll('[data-del-kpi]').forEach(el => {
+          el.onclick = () => {
+            m.kpis.splice(parseInt(el.dataset.delKpi, 10), 1);
+            saveData(true); renderEditor();
+          };
+        });
+
+        // References
+        const addRef = document.getElementById('btn-add-ref');
+        if (addRef) addRef.onclick = () => {
+          m.references = m.references || []; m.references.push('');
+          saveData(true); renderEditor();
+        };
+        document.querySelectorAll('[data-ref-idx]').forEach(el => {
+          el.addEventListener('input', () => {
+            m.references[el.dataset.refIdx] = el.value; saveData(true);
+          });
+        });
+        document.querySelectorAll('[data-del-ref]').forEach(el => {
+          el.onclick = () => {
+            m.references.splice(parseInt(el.dataset.delRef, 10), 1);
+            saveData(true); renderEditor();
+          };
+        });
+
+        // History
+        const bumpRev = document.getElementById('btn-bump-rev');
+        if (bumpRev) bumpRev.onclick = () => {
+          const cur = parseInt(m.revision || '0', 10);
+          const next = String((isNaN(cur) ? 0 : cur) + 1).padStart(2, '0');
+          m.revision = next;
+          m.effectiveDate = todayISO();
+          m.updatedAt = todayISO();
+          m.history = m.history || [];
+          m.history.push({ rev: next, date: todayISO(), note: 'ปรับปรุงเนื้อหาคู่มือประจำรอบ', author: m.author || '' });
+          saveData(true);
+          renderEditor();
+          showToast('ออกฉบับแก้ไข Rev.' + next + ' เรียบร้อยแล้ว', 'success');
+        };
+        const addHist = document.getElementById('btn-add-hist');
+        if (addHist) addHist.onclick = () => {
+          m.history = m.history || [];
+          m.history.push({ rev: m.revision || '00', date: todayISO(), note: '', author: m.author || '' });
+          saveData(true); renderEditor();
+        };
+        document.querySelectorAll('[data-hist-idx]').forEach(el => {
+          el.addEventListener('input', () => {
+            m.history[el.dataset.histIdx][el.dataset.histKey] = el.value;
+            saveData(true);
+          });
+        });
+        document.querySelectorAll('[data-del-hist]').forEach(el => {
+          el.onclick = () => {
+            m.history.splice(parseInt(el.dataset.delHist, 10), 1);
+            saveData(true); renderEditor();
+          };
+        });
+      }
+
+      // ==================== SVG FLOWCHART GENERATOR ====================
+      function wrapThaiText(text, maxChars) {
+        const clean = (text || '').trim();
+        if (!clean) return ['(ไม่ระบุชื่อ)'];
+        if (clean.length <= maxChars) return [clean];
+        // Prevent orphan step number like "1." on line 1
+        const rawWords = clean.split(' ').filter(Boolean);
+        const words = [];
+        for (let i = 0; i < rawWords.length; i++) {
+          if (i === 0 && /^\d+\.$/.test(rawWords[0]) && rawWords[1]) {
+            words.push(rawWords[0] + ' ' + rawWords[1]);
+            i++;
+          } else {
+            words.push(rawWords[i]);
+          }
+        }
+        const lines = [];
+        let line = '';
+        for (const w of words) {
+          if (!line) {
+            if (w.length <= maxChars) {
+              line = w;
+            } else {
+              for (let i = 0; i < w.length; i += maxChars) {
+                lines.push(w.slice(i, i + maxChars));
+              }
+            }
+          } else if ((line + ' ' + w).length <= maxChars) {
+            line += ' ' + w;
+          } else {
+            lines.push(line);
+            if (w.length <= maxChars) {
+              line = w;
+            } else {
+              for (let i = 0; i < w.length; i += maxChars) {
+                lines.push(w.slice(i, i + maxChars));
+              }
+              line = '';
+            }
+          }
+        }
+        if (line) lines.push(line);
+        return lines.slice(0, 2).map((l, idx) => (idx === 1 && lines.length > 2 ? l.slice(0, Math.max(1, maxChars - 1)) + '…' : l));
+      }
+
+      function renderFlowchartSVG(steps) {
+        const list = steps || [];
+        if (list.length === 0) {
+          return '<div class="text-xs text-slate-500 py-4">ยังไม่มีขั้นตอนสำหรับสร้างผังกระบวนการ</div>';
+        }
+        const W = 580;
+        const cx = 250;
+        const boxW = 370;
+        const gap = 28;
+        let y = 14;
+        const elements = [];
+
+        // Arrow markers
+        elements.push(`<defs>
+          <marker id="fc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+          </marker>
+          <marker id="fc-arrow-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a16207" />
+          </marker>
+        </defs>`);
+
+        // Start node
+        elements.push(`
+          <rect x="${cx - 68}" y="${y}" width="136" height="32" rx="16" fill="#0f172a" />
+          <text x="${cx}" y="${y + 20}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">เริ่มต้น (Start)</text>
+        `);
+        const startBottom = y + 32;
+        y += 32 + gap;
+        elements.push(`<line x1="${cx}" y1="${startBottom}" x2="${cx}" y2="${y - 2}" stroke="#475569" stroke-width="1.6" marker-end="url(#fc-arrow)" />`);
+
+        list.forEach((s, idx) => {
+          const lines = wrapThaiText((idx + 1) + '. ' + (s.title || 'ขั้นตอน'), s.type === 'decision' ? 28 : 44);
+          const sub = [s.role, s.duration].filter(Boolean).join(' · ');
+
+          if (s.type === 'decision') {
+            const dh = 78;
+            const dw = 340;
+            const branchX = cx + dw / 2 + 76;
+            elements.push(`
+              <polygon points="${cx},${y} ${cx + dw / 2},${y + dh / 2} ${cx},${y + dh} ${cx - dw / 2},${y + dh / 2}" fill="#fef9c3" stroke="#a16207" stroke-width="1.6" />
+              ${lines.map((ln, li) => `<text x="${cx}" y="${y + dh / 2 + (lines.length === 1 ? 4 : li === 0 ? -4 : 13)}" text-anchor="middle" fill="#713f12" font-size="12" font-weight="600">${esc(ln)}</text>`).join('')}
+              <line x1="${cx + dw / 2}" y1="${y + dh / 2}" x2="${branchX - 46}" y2="${y + dh / 2}" stroke="#a16207" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#fc-arrow-warn)" />
+              <rect x="${branchX - 44}" y="${y + dh / 2 - 18}" width="112" height="36" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+              <text x="${branchX + 12}" y="${y + dh / 2 - 2}" text-anchor="middle" fill="#92400e" font-size="12" font-weight="600">ผิดปกติ / แก้ไข</text>
+              <text x="${branchX + 12}" y="${y + dh / 2 + 13}" text-anchor="middle" fill="#b45309" font-size="12">เปิดใบ CM</text>
+              <text x="${cx - 12}" y="${y + dh + 16}" text-anchor="end" fill="#475569" font-size="12">ผ่าน / ปกติ</text>
+            `);
+            const nextY = y + dh + gap;
+            elements.push(`<line x1="${cx}" y1="${y + dh}" x2="${cx}" y2="${nextY - 2}" stroke="#475569" stroke-width="1.6" marker-end="url(#fc-arrow)" />`);
+            y = nextY;
+          } else {
+            const bh = (lines.length > 1 ? 58 : 44) + (sub ? 16 : 0);
+            const palette = s.type === 'safety'
+              ? { fill: '#fee2e2', stroke: '#b91c1c', text: '#7f1d1d', sub: '#991b1b' }
+              : s.type === 'check'
+              ? { fill: '#e0f2fe', stroke: '#0369a1', text: '#0c4a6e', sub: '#075985' }
+              : { fill: '#eff6ff', stroke: '#1e40af', text: '#1e293b', sub: '#475569' };
+
+            elements.push(`
+              <rect x="${cx - boxW / 2}" y="${y}" width="${boxW}" height="${bh}" rx="8" fill="${palette.fill}" stroke="${palette.stroke}" stroke-width="1.5" />
+              ${lines.map((ln, li) => `<text x="${cx}" y="${y + 22 + li * 17}" text-anchor="middle" fill="${palette.text}" font-size="12.5" font-weight="600">${esc(ln)}</text>`).join('')}
+              ${sub ? `<text x="${cx}" y="${y + bh - 10}" text-anchor="middle" fill="${palette.sub}" font-size="12">${esc(sub)}</text>` : ''}
+            `);
+            const nextY = y + bh + gap;
+            elements.push(`<line x1="${cx}" y1="${y + bh}" x2="${cx}" y2="${nextY - 2}" stroke="#475569" stroke-width="1.6" marker-end="url(#fc-arrow)" />`);
+            y = nextY;
+          }
+        });
+
+        // End node
+        elements.push(`
+          <rect x="${cx - 68}" y="${y}" width="136" height="32" rx="16" fill="#166534" />
+          <text x="${cx}" y="${y + 20}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">สิ้นสุด (End)</text>
+        `);
+        const totalH = y + 48;
+
+        return `<svg viewBox="0 0 ${W} ${totalH}" width="${W}" height="${totalH}" class="mx-auto max-w-full h-auto" role="img" aria-label="ผังกระบวนการทำงาน">${elements.join('')}</svg>`;
+      }
+
+      // ==================== OFFICIAL A4 PREVIEW ====================
+      function buildOfficialDocumentHTML(m, interactive) {
+        const cat = getCategoryMeta(m.category);
+        const st = getStatusMeta(m.status);
+        const runState = state.checklistRun[m.id] || {};
+
+        const defsHTML = (m.definitions || []).length > 0 ? `
+          <section class="mb-5 print-break-avoid">
+            <h2 class="doc-section-title text-sm font-bold px-3 py-1.5 mb-2">3. คำนิยามและคำย่อ (Definitions)</h2>
+            <table class="w-full border-collapse text-xs">
+              <thead><tr><th class="p-2 text-left w-1/3">คำศัพท์ / คำย่อ</th><th class="p-2 text-left">ความหมาย</th></tr></thead>
+              <tbody>
+                ${m.definitions.map(d => `<tr><td class="p-2 font-semibold align-top">${esc(d.term)}</td><td class="p-2 align-top">${esc(d.meaning)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </section>
+        ` : '';
+
+        const warningsHTML = (m.warnings || []).length > 0 ? `
+          <div class="space-y-1.5 mt-2">
+            ${m.warnings.map(w => {
+              const label = w.level === 'danger' ? 'อันตรายสูง' : w.level === 'warning' ? 'ข้อควรระวัง' : 'ข้อแนะนำ';
+              const bg = w.level === 'danger' ? '#fef2f2' : w.level === 'warning' ? '#fffbeb' : '#eff6ff';
+              const bd = w.level === 'danger' ? '#b91c1c' : w.level === 'warning' ? '#d97706' : '#1d4ed8';
+              return `<div style="background:${bg};border-left:3px solid ${bd};padding:6px 10px;" class="text-xs"><strong>${label}:</strong> ${esc(w.text)}</div>`;
+            }).join('')}
+          </div>
+        ` : '';
+
+        const logoHTML = isSafeImageSrc(state.settings.logoDataUrl)
+          ? `<img src="${esc(state.settings.logoDataUrl)}" alt="โลโก้หน่วยงาน" style="max-height:54px;max-width:120px;margin:0 auto 4px;display:block;object-fit:contain;" />`
+          : `<div class="font-bold text-sm doc-accent leading-tight">${esc(state.settings.codePrefix || 'FM')}</div>`;
+
+        const galleryHTML = (m.images || []).filter(img => isSafeImageSrc(img.dataUrl)).length > 0 ? `
+          <div class="mt-3 pt-2 border-t border-gray-300 print-break-avoid">
+            <div class="text-xs font-bold mb-2">4.1 รูปภาพและแผนผังประกอบ</div>
+            <div class="flex flex-wrap gap-3 items-start justify-start">
+              ${(m.images || []).filter(img => isSafeImageSrc(img.dataUrl)).map((img, idx) => {
+                const sz = IMAGE_SIZES[img.size || 'md'] || IMAGE_SIZES.md;
+                const cap = img.caption || ('ภาพประกอบที่ ' + (idx + 1));
+                const zoomAttr = interactive ? `data-zoom-src="${esc(img.dataUrl)}" data-zoom-caption="${esc(cap)}" style="${sz.doc};height:auto;cursor:zoom-in;"` : `style="${sz.doc};height:auto;"`;
+                return `
+                  <figure class="m-0 border border-gray-300 rounded p-1.5 bg-white print-break-avoid" style="${img.size === 'lg' ? 'width:100%;' : ''}">
+                    <img src="${esc(img.dataUrl)}" alt="${esc(cap)}" ${zoomAttr} class="block mx-auto rounded" />
+                    <figcaption class="text-xs text-center doc-muted mt-1 leading-snug">ภาพที่ ${idx + 1}: ${esc(img.caption || 'ภาพประกอบ')}</figcaption>
+                  </figure>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <!-- Official Document Control Header -->
+          <header class="mb-5 print-break-avoid">
+            <table class="w-full border-collapse text-xs">
+              <tbody>
+                <tr>
+                  <td rowspan="3" class="p-3 text-center align-middle w-[22%]">
+                    ${logoHTML}
+                    <div class="text-xs font-semibold mt-1">${esc(state.settings.orgName)}</div>
+                    <div class="text-xs doc-muted mt-0.5">${esc(state.settings.standard)}</div>
+                  </td>
+                  <td rowspan="2" class="p-3 text-center align-middle w-[48%]">
+                    <div class="text-xs doc-muted uppercase tracking-wide">คู่มือการปฏิบัติงาน (Standard Operating Procedure)</div>
+                    <div class="text-base font-bold mt-1 leading-snug">${esc(m.title)}</div>
+                  </td>
+                  <td class="p-2 w-[30%]"><strong>รหัสเอกสาร:</strong> <span class="font-mono">${esc(m.code)}</span></td>
+                </tr>
+                <tr>
+                  <td class="p-2"><strong>ฉบับแก้ไขที่:</strong> ${esc(m.revision || '00')} (${esc(st.label)})</td>
+                </tr>
+                <tr>
+                  <td class="p-2"><strong>หน่วยงาน:</strong> ${esc(m.department || state.settings.deptName)}</td>
+                  <td class="p-2"><strong>วันบังคับใช้:</strong> ${esc(formatThaiDate(m.effectiveDate))}</td>
+                </tr>
+                <tr>
+                  <td colspan="2" class="p-2"><strong>หมวดหมู่งาน:</strong> ${esc(cat.label)}</td>
+                  <td class="p-2"><strong>ทบทวนครั้งถัดไป:</strong> ${esc(formatThaiDate(m.reviewDate))}</td>
+                </tr>
+              </tbody>
+            </table>
+          </header>
+
+          <!-- 1 & 2 Purpose / Scope -->
+          <section class="mb-5 print-break-avoid">
+            <h2 class="doc-section-title text-sm font-bold px-3 py-1.5 mb-2">1. วัตถุประสงค์ (Purpose)</h2>
+            <p class="text-xs leading-relaxed px-2">${esc(m.purpose || '-')}</p>
+          </section>
+
+          <section class="mb-5 print-break-avoid">
+            <h2 class="doc-section-title text-sm font-bold px-3 py-1.5 mb-2">2. ขอบเขตการบังคับใช้ (Scope)</h2>
+            <p class="text-xs leading-relaxed px-2">${esc(m.scope || '-')}</p>
+          </section>
+
+          ${defsHTML}
+
+          <!-- 4 Safety / Tools / PPE -->
+          <section class="mb-5 print-break-avoid">
+            <h2 class="doc-section-title text-sm font-bold px-3 py-1.5 mb-2">4. ความปลอดภัย อุปกรณ์ป้องกัน (PPE) และเครื่องมือที่ใช้</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 px-1">
+              <div>
+                <div class="text-xs font-bold mb-1">อุปกรณ์ป้องกันอันตรายส่วนบุคคล (PPE)</div>
+                <ul class="text-xs list-disc list-inside space-y-0.5">
+                  ${(m.ppe || []).length ? m.ppe.map(p => `<li>${esc(p)}</li>`).join('') : '<li>ตามความเหมาะสมของหน้างาน</li>'}
+                </ul>
+              </div>
+              <div>
+                <div class="text-xs font-bold mb-1">เครื่องมือและอุปกรณ์ที่ต้องเตรียม</div>
+                <ul class="text-xs list-disc list-inside space-y-0.5">
+                  ${(m.tools || []).length ? m.tools.map(t => `<li>${esc(t)}</li>`).join('') : '<li>-</li>'}
+                </ul>
+              </div>
+            </div>
+            ${warningsHTML}
+            ${galleryHTML}
+          </section>
+
+          <!-- 5 Flowchart -->
+          <section class="mb-5 print-break-avoid">
+            <h2 class="doc-section-title text-sm font-bold px-3 py-1.5 mb-2">5. ผังกระบวนการทำงาน (Process Flowchart)</h2>
+            <div class="py-2 text-center overflow-x-auto">${renderFlowchartSVG(m.steps)}</div>
+          </section>
+
+          <!-- 6 Detailed Procedure Table -->
+          <section class="mb-5">
+            <h2 class="doc-section-title text-sm font-bold px-3 py-1.5 mb-2">6. รายละเอียดขั้นตอนการปฏิบัติงาน (Procedure)</h2>
+            <table class="w-full border-collapse text-xs">
+              <thead>
+                <tr>
+                  <th class="p-2 text-center w-10">ลำดับ</th>
+                  <th class="p-2 text-left">ขั้นตอนและรายละเอียดการปฏิบัติงาน</th>
+                  <th class="p-2 text-left w-[18%]">ผู้รับผิดชอบ</th>
+                  <th class="p-2 text-center w-[12%]">เวลา</th>
+                  <th class="p-2 text-left w-[18%]">เอกสาร/บันทึก</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(m.steps || []).length === 0
+                  ? '<tr><td colspan="5" class="p-3 text-center doc-muted">ยังไม่มีขั้นตอน</td></tr>'
+                  : m.steps.map((s, idx) => {
+                    const stepImgs = (s.images || []).filter(img => isSafeImageSrc(img.dataUrl));
+                    const stepImgsHTML = stepImgs.length > 0 ? `
+                      <div class="flex flex-wrap gap-2 mt-2">
+                        ${stepImgs.map((img, iIdx) => {
+                          const sz = IMAGE_SIZES[img.size || 'md'] || IMAGE_SIZES.md;
+                          const cap = img.caption || ('ภาพขั้นตอนที่ ' + (idx + 1) + '.' + (iIdx + 1));
+                          const zoomAttr = interactive ? `data-zoom-src="${esc(img.dataUrl)}" data-zoom-caption="ขั้นตอนที่ ${idx + 1} — ${esc(cap)}" style="${sz.doc};height:auto;cursor:zoom-in;"` : `style="${sz.doc};height:auto;"`;
+                          return `
+                            <figure class="m-0 border border-gray-300 rounded p-1 bg-white print-break-avoid">
+                              <img src="${esc(img.dataUrl)}" alt="${esc(cap)}" ${zoomAttr} class="block rounded" />
+                              ${img.caption ? `<figcaption class="text-xs text-center doc-muted mt-0.5 leading-snug">${esc(img.caption)}</figcaption>` : ''}
+                            </figure>
+                          `;
+                        }).join('')}
+                      </div>
+                    ` : '';
+                    return `
+                    <tr>
+                      <td class="p-2 text-center font-bold align-top tabular-nums">${idx + 1}</td>
+                      <td class="p-2 align-top">
+                        <div class="font-bold">${esc(s.title)}
+                          ${s.type && s.type !== 'normal' ? `<span class="font-normal doc-muted"> [${esc(STEP_TYPES[s.type]?.short || '')}]</span>` : ''}
+                        </div>
+                        <div class="mt-0.5 leading-relaxed">${esc(s.detail || '-')}</div>
+                        ${s.note ? `<div class="mt-1 italic doc-muted">หมายเหตุ: ${esc(s.note)}</div>` : ''}
+                        ${stepImgsHTML}
+                      </td>
+                      <td class="p-2 align-top">${esc(s.role || '-')}</td>
+                      <td class="p-2 text-center align-top tabular-nums">${esc(s.duration || '-')}</td>
+                      <td class="p-2 align-top">${esc(s.record || '-')}</td>
+                    </tr>
+                  `;
+                  }).join('')}
+              </tbody>
+            </table>
+          </section>
+
+          <!-- 7 Checklist -->
+          <section class="mb-5 print-break-avoid">
+            <h2 class="doc-section-title text-sm font-bold px-3 py-1.5 mb-2">7. รายการตรวจสอบหน้างาน (Inspection Checklist)</h2>
+            <table class="w-full border-collapse text-xs">
+              <thead>
+                <tr>
+                  <th class="p-2 text-center w-10">ข้อ</th>
+                  <th class="p-2 text-left">รายการตรวจสอบ</th>
+                  <th class="p-2 text-left w-[26%]">เกณฑ์มาตรฐาน</th>
+                  <th class="p-2 text-center w-[12%]">ความถี่</th>
+                  <th class="p-2 text-center w-[22%]">ผลการตรวจ</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(m.checklist || []).length === 0
+                  ? '<tr><td colspan="5" class="p-3 text-center doc-muted">ไม่มีรายการตรวจสอบเพิ่มเติม</td></tr>'
+                  : m.checklist.map((c, idx) => {
+                    const val = runState[c.id] || '';
+                    return `
+                      <tr>
+                        <td class="p-2 text-center tabular-nums">${idx + 1}</td>
+                        <td class="p-2">${esc(c.item)}</td>
+                        <td class="p-2">${esc(c.criteria)}</td>
+                        <td class="p-2 text-center">${esc(c.frequency || '-')}</td>
+                        <td class="p-1.5 text-center whitespace-nowrap">
+                          ${interactive ? `
+                            <button type="button" data-run-chk="${esc(c.id)}" data-run-val="pass" class="check-btn px-1.5 py-0.5 rounded text-xs cursor-pointer border border-gray-400 ${val === 'pass' ? 'check-btn-active bg-green-100 border-green-700 text-green-900 font-bold' : 'bg-white text-gray-700'}">ผ่าน</button>
+                            <button type="button" data-run-chk="${esc(c.id)}" data-run-val="fail" class="check-btn px-1.5 py-0.5 rounded text-xs cursor-pointer border border-gray-400 ${val === 'fail' ? 'check-btn-active bg-red-100 border-red-700 text-red-900 font-bold' : 'bg-white text-gray-700'}">ไม่ผ่าน</button>
+                            <button type="button" data-run-chk="${esc(c.id)}" data-run-val="na" class="check-btn px-1.5 py-0.5 rounded text-xs cursor-pointer border border-gray-400 ${val === 'na' ? 'check-btn-active bg-gray-200 border-gray-700 text-gray-900 font-bold' : 'bg-white text-gray-700'}">N/A</button>
+                          ` : `☐ ผ่าน &nbsp; ☐ ไม่ผ่าน &nbsp; ☐ N/A`}
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+              </tbody>
+            </table>
+          </section>
+
+          <!-- 8 KPIs & References -->
+          <section class="mb-5 print-break-avoid">
+            <h2 class="doc-section-title text-sm font-bold px-3 py-1.5 mb-2">8. ตัวชี้วัดผลการดำเนินงาน (KPIs) และเอกสารอ้างอิง</h2>
+            ${(m.kpis || []).length > 0 ? `
+              <table class="w-full border-collapse text-xs mb-3">
+                <thead>
+                  <tr>
+                    <th class="p-2 text-left">ตัวชี้วัด (KPI)</th>
+                    <th class="p-2 text-left w-[25%]">เป้าหมาย</th>
+                    <th class="p-2 text-left w-[33%]">วิธีการวัดผล</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${m.kpis.map(k => `<tr><td class="p-2">${esc(k.name)}</td><td class="p-2 font-semibold">${esc(k.target)}</td><td class="p-2">${esc(k.method)}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            ` : ''}
+            ${(m.references || []).length > 0 ? `
+              <div class="px-1">
+                <div class="text-xs font-bold mb-1">เอกสารอ้างอิง / แบบฟอร์มที่เกี่ยวข้อง</div>
+                <ol class="text-xs list-decimal list-inside space-y-0.5">
+                  ${m.references.map(r => `<li>${esc(r)}</li>`).join('')}
+                </ol>
+              </div>
+            ` : '<p class="text-xs px-2 doc-muted">-</p>'}
+          </section>
+
+          <!-- 9 Revision History -->
+          <section class="mb-5 print-break-avoid">
+            <h2 class="doc-section-title text-sm font-bold px-3 py-1.5 mb-2">9. ประวัติการแก้ไขเอกสาร (Revision History)</h2>
+            <table class="w-full border-collapse text-xs">
+              <thead>
+                <tr>
+                  <th class="p-2 text-center w-16">ฉบับที่</th>
+                  <th class="p-2 text-center w-28">วันที่</th>
+                  <th class="p-2 text-left">รายละเอียดการแก้ไข</th>
+                  <th class="p-2 text-left w-[24%]">ผู้แก้ไข</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(m.history || []).length === 0
+                  ? '<tr><td colspan="4" class="p-2 text-center doc-muted">-</td></tr>'
+                  : m.history.map(h => `
+                    <tr>
+                      <td class="p-2 text-center font-mono tabular-nums">${esc(h.rev)}</td>
+                      <td class="p-2 text-center tabular-nums">${esc(formatThaiDate(h.date))}</td>
+                      <td class="p-2">${esc(h.note)}</td>
+                      <td class="p-2">${esc(h.author)}</td>
+                    </tr>
+                  `).join('')}
+              </tbody>
+            </table>
+          </section>
+
+          <!-- 10 Signatures -->
+          <section class="mb-4 print-break-avoid">
+            <table class="w-full border-collapse text-xs text-center">
+              <tbody>
+                <tr>
+                  <td class="p-3 w-1/3">
+                    <div class="font-bold mb-8">ผู้จัดทำ (Prepared By)</div>
+                    <div>..............................................</div>
+                    <div class="mt-1 font-medium">${esc(m.author || '(..............................)')}</div>
+                    <div class="doc-muted mt-0.5">วันที่ ..... / ..... / ..........</div>
+                  </td>
+                  <td class="p-3 w-1/3">
+                    <div class="font-bold mb-8">ผู้ตรวจสอบ (Reviewed By)</div>
+                    <div>..............................................</div>
+                    <div class="mt-1 font-medium">${esc(m.reviewer || '(..............................)')}</div>
+                    <div class="doc-muted mt-0.5">วันที่ ..... / ..... / ..........</div>
+                  </td>
+                  <td class="p-3 w-1/3">
+                    <div class="font-bold mb-8">ผู้อนุมัติ (Approved By)</div>
+                    <div>..............................................</div>
+                    <div class="mt-1 font-medium">${esc(m.approver || '(..............................)')}</div>
+                    <div class="doc-muted mt-0.5">วันที่ ..... / ..... / ..........</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <footer class="pt-2 border-t border-gray-300 flex flex-wrap justify-between gap-2 text-xs doc-muted">
+            <span>${esc(state.settings.footerText)}</span>
+            <span class="font-mono">${esc(m.code)} · Rev.${esc(m.revision || '00')}</span>
+          </footer>
+        `;
+      }
+
+      function renderPreview() {
+        const m = getActiveManual();
+        if (!m) { switchView('library'); return; }
+        const wrap = document.getElementById('printable-document');
+        wrap.innerHTML = buildOfficialDocumentHTML(m, true);
+
+        wrap.querySelectorAll('[data-run-chk]').forEach(btn => {
+          btn.onclick = () => {
+            const cid = btn.dataset.runChk;
+            const val = btn.dataset.runVal;
+            state.checklistRun[m.id] = state.checklistRun[m.id] || {};
+            if (state.checklistRun[m.id][cid] === val) {
+              delete state.checklistRun[m.id][cid];
+            } else {
+              state.checklistRun[m.id][cid] = val;
+            }
+            renderPreview();
+          };
+        });
+
+        bindZoomImages(wrap);
+      }
+
+      // ==================== EXPORTS & IMPORTS ====================
+      function downloadBlob(content, filename, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportMarkdown(m) {
+        const cat = getCategoryMeta(m.category);
+        const st = getStatusMeta(m.status);
+        const lines = [
+          `# ${m.code}: ${m.title}`,
+          '',
+          `| ข้อมูล | รายละเอียด |`,
+          `| :--- | :--- |`,
+          `| หน่วยงาน | ${m.department || state.settings.deptName} |`,
+          `| หมวดหมู่ | ${cat.label} |`,
+          `| สถานะ | ${st.label} |`,
+          `| ฉบับแก้ไขที่ | ${m.revision || '00'} |`,
+          `| วันที่บังคับใช้ | ${formatThaiDate(m.effectiveDate)} |`,
+          `| ผู้จัดทำ / ตรวจสอบ / อนุมัติ | ${m.author || '-'} / ${m.reviewer || '-'} / ${m.approver || '-'} |`,
+          '',
+          '## 1. วัตถุประสงค์',
+          m.purpose || '-',
+          '',
+          '## 2. ขอบเขตการบังคับใช้',
+          m.scope || '-',
+          ''
+        ];
+        if ((m.definitions || []).length) {
+          lines.push('## 3. คำนิยามและคำย่อ', '', '| คำศัพท์ | ความหมาย |', '| :--- | :--- |');
+          m.definitions.forEach(d => lines.push(`| ${d.term} | ${d.meaning} |`));
+          lines.push('');
+        }
+        lines.push('## 4. ความปลอดภัย (PPE) และเครื่องมือ');
+        lines.push('**PPE:** ' + ((m.ppe || []).join(', ') || '-'));
+        lines.push('', '**เครื่องมือที่ต้องใช้:**');
+        (m.tools || []).forEach(t => lines.push('- ' + t));
+        if ((m.warnings || []).length) {
+          lines.push('', '**ข้อควรระวัง:**');
+          m.warnings.forEach(w => lines.push(`> **[${w.level.toUpperCase()}]** ${w.text}`));
+        }
+        if ((m.images || []).length) {
+          lines.push('', '### รูปภาพและแผนผังประกอบ');
+          m.images.forEach((img, idx) => {
+            const cap = img.caption || ('ภาพที่ ' + (idx + 1));
+            const target = /^https?:\/\//i.test(img.dataUrl || '') ? img.dataUrl : 'embedded-image';
+            lines.push(`- ![${cap}](${target}) — ${cap}`);
+          });
+        }
+        lines.push('', '## 5. ขั้นตอนการปฏิบัติงาน', '', '| ลำดับ | ขั้นตอน | ผู้รับผิดชอบ | เวลา | เอกสาร/บันทึก |', '| :---: | :--- | :--- | :---: | :--- |');
+        (m.steps || []).forEach((s, i) => {
+          const imgNote = (s.images || []).length ? ` _(แนบรูปภาพ ${s.images.length} รูป)_` : '';
+          lines.push(`| ${i + 1} | **${s.title}**: ${s.detail || '-'}${s.note ? ` _(หมายเหตุ: ${s.note})_` : ''}${imgNote} | ${s.role || '-'} | ${s.duration || '-'} | ${s.record || '-'} |`);
+        });
+        lines.push('', '## 6. รายการตรวจสอบ (Checklist)', '', '| ข้อ | รายการ | เกณฑ์มาตรฐาน | ความถี่ | ผล |', '| :---: | :--- | :--- | :---: | :---: |');
+        (m.checklist || []).forEach((c, i) => {
+          lines.push(`| ${i + 1} | ${c.item} | ${c.criteria} | ${c.frequency || '-'} | ☐ ผ่าน / ☐ ไม่ผ่าน |`);
+        });
+        if ((m.kpis || []).length) {
+          lines.push('', '## 7. ตัวชี้วัด (KPIs)', '', '| ตัวชี้วัด | เป้าหมาย | วิธีวัดผล |', '| :--- | :--- | :--- |');
+          m.kpis.forEach(k => lines.push(`| ${k.name} | ${k.target} | ${k.method} |`));
+        }
+        if ((m.history || []).length) {
+          lines.push('', '## 8. ประวัติการแก้ไข', '', '| ฉบับ | วันที่ | รายละเอียด | ผู้แก้ไข |', '| :---: | :---: | :--- | :--- |');
+          m.history.forEach(h => lines.push(`| ${h.rev} | ${formatThaiDate(h.date)} | ${h.note} | ${h.author} |`));
+        }
+        downloadBlob('\uFEFF' + lines.join('\n'), (m.code || 'sop') + '.md', 'text/markdown;charset=utf-8');
+        showToast('ส่งออกไฟล์ Markdown (.md) แล้ว', 'success');
+      }
+
+      function exportWordDoc(m) {
+        const html = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="th">
+<head>
+<meta charset="UTF-8" />
+<title>${esc(m.code)} - ${esc(m.title)}</title>
+<style>
+  body { font-family: 'Sarabun', 'TH Sarabun New', 'Tahoma', sans-serif; font-size: 13pt; color: #111; line-height: 1.45; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 10pt; font-size: 11pt; }
+  th, td { border: 1px solid #333; padding: 5pt 6pt; vertical-align: top; }
+  th { background: #e8eef5; font-weight: bold; }
+  h2.doc-section-title { background: #eef2f6; border-left: 4pt solid #1e3a5f; padding: 4pt 8pt; font-size: 12pt; margin: 12pt 0 6pt; }
+  .doc-muted { color: #555; }
+  .doc-accent { color: #1e3a5f; }
+  footer { font-size: 10pt; color: #555; border-top: 1px solid #ccc; padding-top: 6pt; margin-top: 16pt; }
+</style>
+</head>
+<body>${buildOfficialDocumentHTML(m, false)}</body>
+</html>`;
+        downloadBlob('\uFEFF' + html, (m.code || 'sop') + '.doc', 'application/msword;charset=utf-8');
+        showToast('ส่งออกไฟล์ Word (.doc) เรียบร้อยแล้ว', 'success');
+      }
+
+      // ==================== NEW MANUAL MODAL ====================
+      function openNewManualModal() {
+        const list = document.getElementById('template-list');
+        list.innerHTML = TEMPLATES.map(t => {
+          const cat = getCategoryMeta(t.category);
+          return `
+            <button type="button" data-pick-tpl="${t.id}" class="text-left p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full" style="background:${cat.color}"></span>
+                <span class="text-sm font-bold text-[var(--foreground)]">${esc(t.title)}</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(t.desc)}</p>
+            </button>
+          `;
+        }).join('');
+        list.querySelectorAll('[data-pick-tpl]').forEach(btn => {
+          btn.onclick = () => {
+            createManualFromTemplate(btn.dataset.pickTpl);
+            document.getElementById('modal-new-manual').classList.add('hidden');
+          };
+        });
+        document.getElementById('modal-new-manual').classList.remove('hidden');
+      }
+
+      function createManualFromTemplate(tplId) {
+        const tpl = TEMPLATES.find(t => t.id === tplId) || TEMPLATES[TEMPLATES.length - 1];
+        const today = todayISO();
+        const nextYear = (parseInt(today.slice(0, 4), 10) + 1) + today.slice(4);
+        const manual = {
+          id: uid('sop'),
+          code: generateDocCode(tpl.category),
+          title: tpl.id === 'blank' ? 'คู่มือการปฏิบัติงานฉบับใหม่' : tpl.title + ' (ฉบับร่าง)',
+          category: tpl.category,
+          status: 'draft',
+          revision: '00',
+          effectiveDate: today,
+          reviewDate: nextYear,
+          department: state.settings.deptName,
+          author: '',
+          reviewer: '',
+          approver: '',
+          purpose: tpl.defaults.purpose,
+          scope: tpl.defaults.scope,
+          definitions: [],
+          tools: [],
+          ppe: (tpl.defaults.ppe || []).slice(),
+          warnings: [],
+          steps: (tpl.defaults.steps || []).map(s => Object.assign({}, s, { id: uid('st') })),
+          checklist: (tpl.defaults.checklist || []).map(c => Object.assign({}, c, { id: uid('chk') })),
+          kpis: [],
+          references: [],
+          history: [{ rev: '00', date: today, note: 'สร้างเอกสารฉบับแรก', author: '' }],
+          updatedAt: today
+        };
+        state.manuals.unshift(manual);
+        state.activeManualId = manual.id;
+        state.activeTab = 'info';
+        saveData(true);
+        showToast('สร้างคู่มือ ' + manual.code + ' แล้ว', 'success');
+        switchView('editor');
+      }
+
+      // ==================== GLOBAL EVENT BINDING ====================
+      function initEvents() {
+        document.getElementById('btn-home').onclick = () => switchView('library');
+        document.getElementById('btn-nav-library').onclick = () => switchView('library');
+        document.getElementById('btn-new-manual').onclick = openNewManualModal;
+        document.getElementById('btn-close-new-modal').onclick = () => document.getElementById('modal-new-manual').classList.add('hidden');
+
+        // Filters
+        document.getElementById('filter-search').addEventListener('input', e => {
+          state.filters.search = e.target.value; renderLibrary();
+        });
+        document.getElementById('filter-category').addEventListener('change', e => {
+          state.filters.category = e.target.value; renderLibrary();
+        });
+        document.getElementById('filter-status').addEventListener('change', e => {
+          state.filters.status = e.target.value; renderLibrary();
+        });
+        document.getElementById('btn-reset-filters').onclick = () => {
+          state.filters = { search: '', category: 'all', status: 'all' };
+          document.getElementById('filter-search').value = '';
+          document.getElementById('filter-category').value = 'all';
+          document.getElementById('filter-status').value = 'all';
+          renderLibrary();
+        };
+        document.getElementById('btn-restore-samples').onclick = () => {
+          openConfirm(
+            'คืนค่าคู่มือตัวอย่าง?',
+            'ระบบจะนำคู่มือตัวอย่างมาตรฐานด้านอาคารสถานที่ 5 ฉบับกลับมา (คู่มือที่คุณสร้างไว้จะไม่ถูกลบหากรหัสไม่ซ้ำ)',
+            () => {
+              const samples = getDefaultManuals();
+              const existingIds = new Set(state.manuals.map(m => m.id));
+              samples.forEach(s => {
+                if (!existingIds.has(s.id)) state.manuals.push(s);
+              });
+              saveData(true);
+              renderLibrary();
+              showToast('คืนค่าคู่มือตัวอย่างเรียบร้อยแล้ว', 'success');
+            }
+          );
+        };
+
+        // Library Card Actions (delegated)
+        document.getElementById('library-grid').addEventListener('click', e => {
+          const btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          const id = btn.dataset.id;
+          const action = btn.dataset.action;
+          const target = state.manuals.find(m => m.id === id);
+          if (!target) return;
+
+          if (action === 'edit') {
+            state.activeManualId = id; state.activeTab = 'info'; switchView('editor');
+          } else if (action === 'preview') {
+            state.activeManualId = id; switchView('preview');
+          } else if (action === 'duplicate') {
+            const copy = JSON.parse(JSON.stringify(target));
+            copy.id = uid('sop');
+            copy.code = generateDocCode(copy.category);
+            copy.title = copy.title + ' (สำเนา)';
+            copy.status = 'draft';
+            copy.revision = '00';
+            copy.updatedAt = todayISO();
+            copy.history = [{ rev: '00', date: todayISO(), note: 'คัดลอกจากเอกสาร ' + target.code, author: target.author || '' }];
+            state.manuals.unshift(copy);
+            saveData(true);
+            renderLibrary();
+            showToast('คัดลอกเป็น ' + copy.code + ' แล้ว', 'success');
+          } else if (action === 'delete') {
+            openConfirm('ลบคู่มือการปฏิบัติงาน?', `ต้องการลบ "${target.code}: ${target.title}" ออกจากคลังใช่หรือไม่?`, () => {
+              state.manuals = state.manuals.filter(m => m.id !== id);
+              saveData(true);
+              renderLibrary();
+              showToast('ลบคู่มือเรียบร้อยแล้ว', 'success');
+            });
+          }
+        });
+
+        // Editor buttons
+        document.getElementById('btn-editor-back').onclick = () => switchView('library');
+        document.getElementById('btn-editor-save').onclick = () => saveData(false);
+        document.getElementById('btn-editor-preview').onclick = () => { saveData(true); switchView('preview'); };
+
+        // Preview buttons
+        document.getElementById('btn-preview-back-lib').onclick = () => switchView('library');
+        document.getElementById('btn-preview-edit').onclick = () => switchView('editor');
+        document.getElementById('btn-print-pdf').onclick = () => window.print();
+        document.getElementById('btn-export-md').onclick = () => {
+          const m = getActiveManual(); if (m) exportMarkdown(m);
+        };
+        document.getElementById('btn-export-doc').onclick = () => {
+          const m = getActiveManual(); if (m) exportWordDoc(m);
+        };
+        document.getElementById('btn-export-single-json').onclick = () => {
+          const m = getActiveManual();
+          if (m) {
+            downloadBlob(JSON.stringify(m, null, 2), (m.code || 'sop') + '.json', 'application/json');
+            showToast('ส่งออกไฟล์ JSON แล้ว', 'success');
+          }
+        };
+        document.getElementById('btn-reset-checklist-run').onclick = () => {
+          const m = getActiveManual();
+          if (m) { delete state.checklistRun[m.id]; renderPreview(); showToast('ล้างผลการตรวจสอบแล้ว', 'success'); }
+        };
+
+        // Export All / Import JSON
+        document.getElementById('btn-export-all').onclick = () => {
+          const payload = { version: 1, exportedAt: new Date().toISOString(), settings: state.settings, manuals: state.manuals };
+          downloadBlob(JSON.stringify(payload, null, 2), 'fm-sop-backup-' + todayISO() + '.json', 'application/json');
+          showToast('สำรองข้อมูลคู่มือทั้งหมด ' + state.manuals.length + ' ฉบับแล้ว', 'success');
+        };
+        document.getElementById('btn-import-json').onclick = () => {
+          document.getElementById('input-import-file').click();
+        };
+        document.getElementById('input-import-file').addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const data = JSON.parse(reader.result);
+              let added = 0;
+              if (Array.isArray(data.manuals)) {
+                if (data.settings) state.settings = Object.assign({}, DEFAULT_SETTINGS, data.settings);
+                data.manuals.forEach(item => {
+                  if (item && item.title) {
+                    const existing = state.manuals.findIndex(x => x.id === item.id);
+                    if (existing >= 0) state.manuals[existing] = item;
+                    else state.manuals.unshift(item);
+                    added++;
+                  }
+                });
+              } else if (data && data.title && Array.isArray(data.steps)) {
+                if (!data.id) data.id = uid('sop');
+                state.manuals.unshift(data);
+                added = 1;
+              } else {
+                throw new Error('invalid');
+              }
+              saveData(true);
+              renderHeader();
+              renderLibrary();
+              showToast('นำเข้าข้อมูลสำเร็จ ' + added + ' ฉบับ', 'success');
+            } catch (err) {
+              showToast('ไฟล์ JSON ไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง', 'error');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        // Shared image upload input
+        document.getElementById('input-image-upload').addEventListener('change', e => {
+          const files = e.target.files;
+          if (files && files.length && typeof imageUploadCallback === 'function') {
+            const cb = imageUploadCallback;
+            imageUploadCallback = null;
+            cb(files);
+          }
+          e.target.value = '';
+        });
+
+        // Settings Modal (including Org Logo)
+        let pendingLogoDataUrl = '';
+        function renderLogoPreview(dataUrl) {
+          const box = document.getElementById('setting-logo-preview');
+          const clearBtn = document.getElementById('btn-clear-logo');
+          if (isSafeImageSrc(dataUrl)) {
+            box.innerHTML = `<img src="${esc(dataUrl)}" alt="โลโก้" class="w-full h-full object-contain" />`;
+            clearBtn.classList.remove('hidden');
+          } else {
+            box.textContent = 'ไม่มีโลโก้';
+            clearBtn.classList.add('hidden');
+          }
+        }
+        document.getElementById('btn-upload-logo').onclick = () => {
+          const inp = document.getElementById('input-logo-file');
+          inp.value = '';
+          inp.click();
+        };
+        document.getElementById('input-logo-file').addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          compressImageFile(file, { maxWidth: 320, maxHeight: 200, keepPng: true, quality: 0.9 })
+            .then(dataUrl => {
+              pendingLogoDataUrl = dataUrl;
+              renderLogoPreview(dataUrl);
+            })
+            .catch(() => showToast('ไม่สามารถอ่านไฟล์โลโก้ได้ กรุณาเลือกไฟล์รูปภาพ', 'error'));
+        });
+        document.getElementById('btn-clear-logo').onclick = () => {
+          pendingLogoDataUrl = '';
+          renderLogoPreview('');
+        };
+        document.getElementById('btn-open-settings').onclick = () => {
+          pendingLogoDataUrl = state.settings.logoDataUrl || '';
+          renderLogoPreview(pendingLogoDataUrl);
+          document.getElementById('setting-org-name').value = state.settings.orgName || '';
+          document.getElementById('setting-dept-name').value = state.settings.deptName || '';
+          document.getElementById('setting-code-prefix').value = state.settings.codePrefix || 'FM';
+          document.getElementById('setting-standard').value = state.settings.standard || '';
+          document.getElementById('setting-footer').value = state.settings.footerText || '';
+          document.getElementById('modal-settings').classList.remove('hidden');
+        };
+        const closeSettings = () => document.getElementById('modal-settings').classList.add('hidden');
+        document.getElementById('btn-close-settings').onclick = closeSettings;
+        document.getElementById('btn-cancel-settings').onclick = closeSettings;
+        document.getElementById('btn-save-settings').onclick = () => {
+          state.settings = {
+            orgName: document.getElementById('setting-org-name').value.trim() || DEFAULT_SETTINGS.orgName,
+            deptName: document.getElementById('setting-dept-name').value.trim() || DEFAULT_SETTINGS.deptName,
+            codePrefix: (document.getElementById('setting-code-prefix').value.trim() || 'FM').toUpperCase(),
+            standard: document.getElementById('setting-standard').value.trim() || 'SOP',
+            footerText: document.getElementById('setting-footer').value.trim(),
+            logoDataUrl: pendingLogoDataUrl || ''
+          };
+          saveData(true);
+          renderHeader();
+          if (state.view === 'preview') renderPreview();
+          closeSettings();
+          showToast('บันทึกการตั้งค่าหน่วยงานแล้ว', 'success');
+        };
+
+        // Lightbox close
+        document.getElementById('btn-close-lightbox').onclick = closeLightbox;
+        document.getElementById('modal-lightbox').addEventListener('click', e => {
+          if (e.target.id === 'modal-lightbox') closeLightbox();
+        });
+
+        // Confirm Modal
+        document.getElementById('btn-confirm-cancel').onclick = closeConfirm;
+        document.getElementById('btn-confirm-ok').onclick = () => {
+          const fn = confirmCallback;
+          closeConfirm();
+          if (typeof fn === 'function') fn();
+        };
+
+        // Close modals on backdrop click or Escape
+        ['modal-new-manual', 'modal-settings', 'modal-confirm'].forEach(id => {
+          document.getElementById(id).addEventListener('click', e => {
+            if (e.target.id === id) document.getElementById(id).classList.add('hidden');
+          });
+        });
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') {
+            ['modal-new-manual', 'modal-settings', 'modal-confirm'].forEach(id => {
+              document.getElementById(id).classList.add('hidden');
+            });
+            closeLightbox();
+          }
+        });
+      }
+
+      // Theme Toggle (Light / Dark)
+      const STORAGE_KEY_THEME = 'fm_sop_theme_v1';
+      function applyTheme(mode) {
+        const isDark = mode === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        const moon = document.getElementById('icon-theme-moon');
+        const sun = document.getElementById('icon-theme-sun');
+        if (moon && sun) {
+          moon.classList.toggle('hidden', isDark);
+          sun.classList.toggle('hidden', !isDark);
+        }
+      }
+      function initTheme() {
+        let saved = '';
+        try { saved = localStorage.getItem(STORAGE_KEY_THEME) || ''; } catch (e) {}
+        applyTheme(saved === 'dark' ? 'dark' : 'light');
+        const btn = document.getElementById('btn-theme-toggle');
+        if (btn) {
+          btn.onclick = () => {
+            const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+            applyTheme(next);
+            try { localStorage.setItem(STORAGE_KEY_THEME, next); } catch (e) {}
+          };
+        }
+      }
+
+      // Initialize
+      initTheme();
+      loadData();
+      populateCategoryFilter();
+      initEvents();
+      renderHeader();
+      renderLibrary();
+    })();
+  </script>
+</body>
+</html>
